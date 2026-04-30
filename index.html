@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budgetly AI — All Screens (Figma Layout)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+
+/* ── Reset & Root ── */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --brand:#2B3EE0;--brand-hover:#1E30CC;--brand-dark:#1222A8;
+  --brand-50:#EEF0FC;--brand-100:#C3C9F7;--brand-200:#8893EF;
+  --teal:#0AB3B3;--teal-light:#E0F7F4;
+  --green:#1D9E75;--green-light:#E8F5F0;--green-dark:#0F6E56;
+  --orange:#F9A044;--orange-light:#FFF0E6;--orange-dark:#B55B0D;
+  --red:#E24B4A;--red-light:#FDEAEA;--red-dark:#B91C1C;
+  --bg:#F7F7F5;--surface:#FFFFFF;--dark:#111111;
+  --gray-500:#888780;--border:rgba(0,0,0,0.08);
+  --text1:#111111;--text2:#555552;--text3:#888780;
+  --font:'Sora',sans-serif;--mono:'JetBrains Mono',monospace;
+  --r-sm:10px;--r-md:14px;--r-lg:20px;--r-xl:28px;--r-pill:999px;
+  --shadow-card:0 1px 4px rgba(0,0,0,.06),0 0 0 0.5px rgba(0,0,0,.06);
+  --shadow-float:0 4px 12px rgba(0,0,0,.10),0 0 0 0.5px rgba(0,0,0,.06);
+  --shadow-modal:0 8px 28px rgba(0,0,0,.14),0 0 0 0.5px rgba(0,0,0,.06);
+  --dur-fast:150ms;--dur:200ms;--dur-slow:350ms;
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);--ease-out:cubic-bezier(.16,1,.3,1);
+}
+
+body{
+  background:linear-gradient(135deg,#0a0e1a 0%,#111827 40%,#0a0e1a 100%);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:20px;
+  font-family:var(--font);
+}
+
+/* ── Screen slide transition ── */
+@keyframes slide-in-right{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes slide-in-left{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes slide-out-left{from{transform:translateX(0);opacity:1}to{transform:translateX(-100%);opacity:0}}
+@keyframes slide-out-right{from{transform:translateX(0);opacity:1}to{transform:translateX(100%);opacity:0}}
+
+.screen.slide-in{animation:slide-in-right .32s var(--ease-out) both}
+.screen.slide-back{animation:slide-in-left .32s var(--ease-out) both}
+
+/* ── Nav pills hidden ── */
+.nav-pills-wrap{display:none!important}
+.stage-label{display:none!important}
+
+/* ── Stage label ── */
+.stage-label{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  color:rgba(255,255,255,.35);text-transform:uppercase;margin-bottom:24px;
+  display:flex;align-items:center;gap:10px;
+}
+.stage-dot{width:6px;height:6px;border-radius:50%;background:var(--brand);animation:pulse-dot 2s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+/* ── iPhone 16 Pro Frame ── */
+.iphone-frame{
+  width:393px;height:852px;
+  background:#111111;
+  border-radius:54px;
+  position:relative;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.12),
+    0 0 0 2px rgba(0,0,0,.8),
+    0 40px 120px rgba(0,0,0,.8),
+    inset 0 0 0 2px rgba(255,255,255,.04);
+  overflow:hidden;
+  flex-shrink:0;
+}
+
+/* Side buttons */
+.iphone-frame::before{
+  content:'';position:absolute;right:-3px;top:120px;
+  width:3px;height:72px;background:rgba(255,255,255,.12);
+  border-radius:0 2px 2px 0;box-shadow:0 90px 0 rgba(255,255,255,.12);
+}
+.iphone-frame::after{
+  content:'';position:absolute;left:-3px;top:100px;
+  width:3px;height:44px;background:rgba(255,255,255,.12);
+  border-radius:2px 0 0 2px;
+  box-shadow:0 64px 0 rgba(255,255,255,.12),0 120px 0 rgba(255,255,255,.12);
+}
+
+/* Dynamic Island */
+.dynamic-island{
+  position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  width:126px;height:37px;background:#000;
+  border-radius:20px;z-index:200;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.di-camera{width:10px;height:10px;border-radius:50%;background:#1a1a1a;border:1.5px solid #222}
+.di-speaker{width:44px;height:6px;border-radius:10px;background:#1a1a1a}
+
+/* Screen container */
+.screen-wrap{
+  position:absolute;inset:0;border-radius:54px;
+  overflow:hidden;background:#F7F7F5;
+}
+
+/* Status bar */
+.status-bar{
+  height:59px;display:flex;align-items:flex-end;
+  justify-content:space-between;padding:0 28px 8px;
+  font-size:15px;font-weight:600;flex-shrink:0;
+  position:relative;z-index:10;
+}
+.status-time{font-family:var(--font);font-size:15px;font-weight:700;letter-spacing:-.02em}
+.status-icons{display:flex;align-items:center;gap:6px}
+.status-icons i{font-size:13px}
+
+/* All screens hidden by default */
+.screen{display:none;flex-direction:column;height:100%;position:absolute;inset:0;overflow:hidden}
+.screen.active{display:flex}
+.screen-body{flex:1;overflow-y:auto;overflow-x:hidden}
+.screen-body::-webkit-scrollbar{display:none}
+
+/* ── COLORS per screen context ── */
+.dark-status .status-bar{color:rgba(255,255,255,.85)}
+.light-status .status-bar{color:var(--text1)}
+
+/* ── Splash Screen ── */
+#s-splash{background:#0B0F1A}
+.splash-glow{
+  position:absolute;border-radius:50%;pointer-events:none;
+}
+.splash-glow-1{
+  width:380px;height:380px;top:-60px;left:-40px;
+  background:radial-gradient(circle,rgba(43,62,224,.4) 0%,transparent 70%);
+  animation:glow-drift 6s ease-in-out infinite;
+}
+.splash-glow-2{
+  width:300px;height:300px;bottom:80px;right:-60px;
+  background:radial-gradient(circle,rgba(10,179,179,.25) 0%,transparent 70%);
+  animation:glow-drift 8s ease-in-out infinite 2s;
+}
+@keyframes glow-drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(10px,-15px) scale(1.06)}}
+
+.splash-stars{position:absolute;inset:0;pointer-events:none}
+.star{
+  position:absolute;border-radius:50%;
+  background:rgba(255,255,255,.7);
+  animation:twinkle var(--d,3s) ease-in-out infinite var(--delay,0s);
+}
+@keyframes twinkle{0%,100%{opacity:.1}50%{opacity:.9}}
+
+.logo-ring{
+  position:absolute;border-radius:50%;border:1px solid rgba(43,62,224,.3);
+  animation:spin-ring var(--rs,12s) linear infinite;
+}
+@keyframes spin-ring{to{transform:rotate(360deg)}}
+
+.logo-box{
+  width:96px;height:96px;border-radius:28px;
+  background:linear-gradient(135deg,var(--brand),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  box-shadow:0 0 40px rgba(43,62,224,.4);
+  animation:logo-in .8s var(--ease-spring) .2s both;
+}
+@keyframes logo-in{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+
+.logo-box::after{
+  content:'';position:absolute;width:30px;height:200%;
+  background:rgba(255,255,255,.15);transform:rotate(25deg);
+  animation:logo-shimmer 3s ease-in-out infinite 1.5s;
+}
+@keyframes logo-shimmer{from{left:-60px}to{left:120px}}
+
+.logo-inner-box{
+  width:58px;height:58px;border-radius:16px;
+  background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-letter{font-size:28px;font-weight:800;color:#fff;letter-spacing:-1px}
+
+.splash-title{
+  font-size:30px;font-weight:800;color:#fff;letter-spacing:-.02em;
+  animation:fade-up .6s var(--ease-out) .5s both;
+}
+.splash-title span{
+  background:linear-gradient(90deg,#818cf8,#34d399);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.splash-tagline{
+  font-size:13px;font-weight:300;color:rgba(255,255,255,.4);
+  letter-spacing:.3px;line-height:1.7;text-align:center;
+  animation:fade-up .6s var(--ease-out) .7s both;
+}
+
+.loader-track{width:128px;height:3px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden}
+.loader-fill{
+  height:100%;background:linear-gradient(90deg,var(--brand),var(--teal));
+  border-radius:10px;width:0%;
+  animation:load-bar 2.5s ease 1.2s forwards;
+}
+@keyframes load-bar{0%{width:0}70%{width:82%}100%{width:100%}}
+.loader-text{font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.25);letter-spacing:.1em}
+
+@keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+
+/* ── Onboarding ── */
+.onboarding-screen{background:#0B0F1A}
+.ob-art{
+  width:220px;height:220px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:36px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.ob-art-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(43,62,224,.15),rgba(10,179,179,.1));
+}
+.ob-art-icon{font-size:80px;position:relative;z-index:1}
+
+.ob-dots{display:flex;gap:8px;align-items:center}
+.ob-dot{height:6px;border-radius:10px;background:rgba(255,255,255,.2)}
+.ob-dot.active{width:24px;background:linear-gradient(90deg,var(--brand),var(--teal))}
+.ob-dot:not(.active){width:6px}
+
+/* ── Welcome ── */
+#s-welcome{background:#0B0F1A}
+
+/* ── Auth screens ── */
+.auth-screen{background:#0B0F1A}
+.auth-input-label{
+  font-size:11px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:rgba(255,255,255,.4);
+  margin-bottom:8px;font-family:var(--mono);
+}
+.auth-input{
+  width:100%;padding:15px 16px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;color:#fff;
+  font-family:var(--font);font-size:14px;
+  outline:none;transition:border-color var(--dur);
+}
+.auth-input:focus{border-color:rgba(43,62,224,.6);background:rgba(43,62,224,.08)}
+.auth-input::placeholder{color:rgba(255,255,255,.25)}
+
+/* ── Buttons ── */
+.btn-main{
+  width:100%;padding:16px;
+  background:linear-gradient(135deg,var(--brand),var(--teal));
+  border:none;border-radius:16px;color:#fff;
+  font-family:var(--font);font-size:15px;font-weight:700;
+  cursor:pointer;transition:transform var(--dur-fast),opacity var(--dur-fast);
+  letter-spacing:.01em;
+  box-shadow:0 4px 20px rgba(43,62,224,.3);
+}
+.btn-main:active{transform:scale(.98);opacity:.9}
+.btn-ghost-dark{
+  width:100%;padding:15px;
+  background:transparent;border:1px solid rgba(255,255,255,.15);
+  border-radius:16px;color:rgba(255,255,255,.8);
+  font-family:var(--font);font-size:14px;font-weight:500;
+  cursor:pointer;transition:background var(--dur);
+}
+.btn-ghost-dark:active{background:rgba(255,255,255,.06)}
+
+/* ── Bottom Nav ── */
+.bottom-nav{
+  flex-shrink:0;
+  display:flex;justify-content:space-around;
+  padding:8px 0 28px;
+  border-top:0.5px solid var(--border);
+  background:rgba(247,247,245,.95);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+.bottom-nav.dark{
+  background:rgba(11,15,26,.95);border-top-color:rgba(255,255,255,.08);
+}
+.nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  cursor:pointer;padding:4px 14px;
+  transition:transform var(--dur-fast);
+}
+.nav-item:active{transform:scale(.9)}
+.nav-icon{font-size:22px;line-height:1}
+.nav-label{font-size:10px;font-weight:600;letter-spacing:.01em}
+.nav-item.active .nav-icon{transform:scale(1.08)}
+
+/* ── Dashboard ── */
+#s-dashboard{background:#F7F7F5}
+.dash-header{
+  background:#0B0F1A;
+  padding:8px 20px 20px;
+  position:relative;overflow:hidden;flex-shrink:0;
+}
+.dash-header-glow{
+  position:absolute;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(43,62,224,.45) 0%,transparent 70%);
+  top:-90px;right:-50px;pointer-events:none;
+}
+.dash-greeting{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.08em;font-weight:500;margin-bottom:4px}
+.dash-balance{font-size:34px;font-weight:800;color:#fff;letter-spacing:-.025em;line-height:1.05}
+.dash-balance-cents{font-size:17px;color:rgba(255,255,255,.4);font-weight:400}
+.dash-change{font-size:12px;color:#34d399;margin-top:3px;font-weight:500}
+
+.stat-pills{display:flex;gap:8px;margin-top:16px}
+.stat-pill{
+  flex:1;padding:11px 12px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:14px;
+}
+.stat-pill-label{font-size:9px;color:rgba(255,255,255,.4);letter-spacing:.08em;font-weight:700;text-transform:uppercase}
+.stat-pill-value{font-size:16px;font-weight:700;margin-top:3px}
+
+.dash-section-title{font-size:14px;font-weight:700;color:var(--text1);letter-spacing:-.01em}
+.dash-see-all{font-size:12px;color:var(--brand);font-weight:600;cursor:pointer}
+
+/* Alert card */
+.alert-card{
+  background:#fffbeb;border:1.5px solid #fbbf24;border-radius:16px;padding:14px;
+  display:flex;gap:12px;cursor:pointer;
+  transition:transform var(--dur-fast);
+  box-shadow:0 2px 8px rgba(251,191,36,.15);
+}
+.alert-card:active{transform:scale(.99)}
+.alert-badge{font-size:10px;font-weight:800;color:#92400e;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.alert-title{font-size:14px;font-weight:700;color:#78350f;margin-top:2px}
+.alert-sub{font-size:12px;color:#92400e;margin-top:2px}
+
+.alert-btn{
+  padding:6px 14px;border:none;border-radius:9px;
+  font-family:var(--font);font-size:11px;font-weight:700;cursor:pointer;
+  transition:transform var(--dur-fast);
+}
+.alert-btn:active{transform:scale(.97)}
+.alert-btn-cancel{background:#92400e;color:#fff}
+.alert-btn-snooze{background:transparent;border:1px solid #92400e;color:#92400e}
+
+/* Quick actions */
+.quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quick-action{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.quick-action-icon{
+  width:52px;height:52px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  transition:transform var(--dur-fast);box-shadow:var(--shadow-card);
+}
+.quick-action:active .quick-action-icon{transform:scale(.9)}
+.quick-action-label{font-size:10px;color:var(--text2);text-align:center;font-weight:500;line-height:1.3}
+
+/* Transaction list */
+.tx-card{
+  background:var(--surface);border-radius:14px;overflow:hidden;
+  box-shadow:var(--shadow-card);
+}
+.tx-row{
+  padding:12px 14px;display:flex;align-items:center;gap:12px;
+  border-bottom:0.5px solid rgba(0,0,0,.04);cursor:pointer;
+  transition:background var(--dur-fast);
+}
+.tx-row:last-child{border-bottom:none}
+.tx-row:active{background:rgba(0,0,0,.02)}
+.tx-icon{
+  width:38px;height:38px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.tx-name{font-size:13px;font-weight:600;color:var(--text1)}
+.tx-meta{font-size:11px;color:var(--text3);margin-top:1px}
+.tx-amount{font-size:14px;font-weight:700;flex-shrink:0}
+
+/* ── Transactions Screen ── */
+#s-transactions{background:#F7F7F5}
+.tx-header{
+  background:var(--surface);padding:8px 20px 16px;
+  border-bottom:0.5px solid var(--border);flex-shrink:0;
+}
+.tx-filter-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.tx-filter-row::-webkit-scrollbar{display:none}
+.filter-chip{
+  padding:7px 14px;border-radius:var(--r-pill);
+  font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;
+  border:1px solid var(--border);background:var(--surface);color:var(--text2);
+  transition:all var(--dur-fast);flex-shrink:0;
+}
+.filter-chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+.tx-search{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  background:rgba(0,0,0,.04);border-radius:12px;margin-bottom:12px;
+}
+.tx-search input{
+  border:none;background:transparent;font-family:var(--font);font-size:14px;
+  color:var(--text1);outline:none;flex:1;
+}
+.tx-search input::placeholder{color:var(--text3)}
+
+.tx-date-group{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;padding:14px 0 8px}
+
+/* ── AI Screen ── */
+#s-ai{background:#F7F7F5}
+.ai-header{
+  background:#0B0F1A;padding:8px 20px 20px;flex-shrink:0;position:relative;overflow:hidden;
+}
+.ai-header-glow{
+  position:absolute;width:250px;height:250px;border-radius:50%;
+  background:radial-gradient(circle,rgba(43,62,224,.5) 0%,transparent 70%);
+  top:-100px;right:-60px;pointer-events:none;
+}
+
+.ai-title-row{display:flex;align-items:center;gap:10px;margin-top:4px}
+.ai-orb{
+  width:36px;height:36px;border-radius:12px;
+  background:linear-gradient(135deg,var(--brand),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+}
+
+.chat-messages{display:flex;flex-direction:column;gap:12px;padding:16px}
+.chat-row{display:flex;gap:10px;align-items:flex-end}
+.chat-row.user{flex-direction:row-reverse}
+.chat-avatar{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;flex-shrink:0;
+}
+.chat-avatar.ai-av{
+  background:linear-gradient(135deg,var(--brand),var(--teal));
+  color:#fff;
+}
+.chat-avatar.user-av{background:var(--brand-50);color:var(--brand);font-size:11px}
+.bubble{
+  max-width:78%;padding:11px 14px;font-size:13px;line-height:1.55;
+}
+.bubble.ai{
+  background:var(--surface);border-radius:18px 18px 18px 4px;
+  color:var(--text1);box-shadow:var(--shadow-card);
+}
+.bubble.user{
+  background:var(--brand);border-radius:18px 18px 4px 18px;color:#fff;
+}
+
+.suggest-pills{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.suggest-pill{
+  padding:8px 14px;border-radius:var(--r-pill);border:1px solid var(--border);
+  background:var(--surface);font-size:12px;color:var(--text1);cursor:pointer;
+  font-weight:500;transition:all var(--dur-fast);box-shadow:var(--shadow-card);
+}
+.suggest-pill:active{background:var(--brand-50);border-color:var(--brand-200)}
+
+.ai-input-row{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 16px;background:var(--surface);
+  border-top:0.5px solid var(--border);flex-shrink:0;
+  margin-bottom:0;
+}
+.ai-input-box{
+  flex:1;padding:12px 16px;border-radius:var(--r-pill);
+  background:rgba(0,0,0,.05);border:1px solid transparent;
+  font-family:var(--font);font-size:14px;color:var(--text1);outline:none;
+  transition:border-color var(--dur);
+}
+.ai-input-box:focus{border-color:var(--brand-200);background:#fff}
+.ai-send-btn{
+  width:40px;height:40px;border-radius:50%;background:var(--brand);
+  border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:transform var(--dur-fast);flex-shrink:0;
+}
+.ai-send-btn:active{transform:scale(.9)}
+
+/* ── Wealth Screen ── */
+#s-wealth{background:#F7F7F5}
+.wealth-header{
+  background:linear-gradient(160deg,#064e3b,#065f46);
+  padding:8px 20px 20px;flex-shrink:0;
+  position:relative;overflow:hidden;
+}
+.wealth-header-glow{
+  position:absolute;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(52,211,153,.3) 0%,transparent 70%);
+  top:-80px;right:-50px;pointer-events:none;
+}
+
+.goal-card-item{
+  background:var(--surface);border-radius:16px;padding:16px;
+  display:flex;align-items:center;gap:14px;
+  box-shadow:var(--shadow-card);cursor:pointer;
+  transition:transform var(--dur-fast);
+}
+.goal-card-item:active{transform:scale(.99)}
+.goal-icon-wrap{
+  width:48px;height:48px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  flex-shrink:0;
+}
+.goal-name{font-size:14px;font-weight:700;color:var(--text1)}
+.goal-amount{font-size:20px;font-weight:800;color:var(--text1);letter-spacing:-.02em}
+.goal-date{font-size:11px;color:var(--text3);margin-top:2px}
+.goal-progress-track{height:6px;background:rgba(0,0,0,.06);border-radius:10px;margin-top:10px;overflow:hidden}
+.goal-progress-fill{height:100%;border-radius:10px;transition:width .5s var(--ease-out)}
+
+/* ── Subscriptions Screen ── */
+#s-subs{background:#F7F7F5}
+.sub-item{
+  background:var(--surface);border-radius:16px;padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:var(--shadow-card);cursor:pointer;
+  transition:transform var(--dur-fast);
+}
+.sub-item:active{transform:scale(.99)}
+.sub-logo{
+  width:44px;height:44px;border-radius:12px;
+  background:var(--brand-50);display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:800;color:var(--brand);flex-shrink:0;
+}
+.sub-name{font-size:14px;font-weight:600;color:var(--text1)}
+.sub-freq{font-size:11px;color:var(--text3);margin-top:1px}
+.sub-amount{font-size:16px;font-weight:800;color:var(--text1);flex-shrink:0}
+.sub-badge{
+  font-size:10px;font-weight:700;letter-spacing:.06em;
+  padding:3px 8px;border-radius:6px;
+}
+.sub-badge.active{background:var(--green-light);color:var(--green-dark)}
+.sub-badge.unused{background:var(--orange-light);color:var(--orange-dark)}
+
+/* ── Modals / Bottom sheets ── */
+.modal-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,.5);
+  display:flex;align-items:flex-end;z-index:100;
+}
+.modal-sheet{
+  background:var(--surface);border-radius:28px 28px 0 0;
+  padding:28px 24px 44px;width:100%;
+  animation:sheet-up .35s var(--ease-spring);
+}
+@keyframes sheet-up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{
+  width:40px;height:4px;background:rgba(0,0,0,.12);
+  border-radius:10px;margin:0 auto 20px;
+}
+
+/* ── Alert Detail ── */
+#s-alert-detail{background:#F7F7F5}
+.back-row{
+  display:flex;align-items:center;gap:12px;padding:8px 20px 12px;
+  background:var(--surface);flex-shrink:0;
+  border-bottom:0.5px solid var(--border);
+}
+.back-btn{
+  width:34px;height:34px;border-radius:10px;
+  background:rgba(0,0,0,.06);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text1);
+  transition:background var(--dur-fast);
+}
+.back-btn:active{background:rgba(0,0,0,.1)}
+.back-title{font-size:16px;font-weight:700;color:var(--text1)}
+
+/* ── Nav pills (screen switcher) ── */
+.nav-pills-wrap{
+  display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+  margin-top:20px;max-width:420px;
+}
+.nav-pill{
+  padding:7px 14px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);border-radius:var(--r-pill);
+  font-size:11px;color:rgba(255,255,255,.6);cursor:pointer;
+  font-family:var(--mono);transition:all var(--dur-fast);
+}
+.nav-pill:hover{background:rgba(43,62,224,.3);border-color:rgba(43,62,224,.5);color:#fff}
+.nav-pill.cur{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ── Utility ── */
+.p-16{padding:16px}
+.p-x20{padding:0 20px}
+.gap-10{display:flex;flex-direction:column;gap:10px}
+.gap-12{display:flex;flex-direction:column;gap:12px}
+.row-between{display:flex;justify-content:space-between;align-items:center}
+.card-surface{
+  background:var(--surface);border-radius:16px;padding:16px;
+  box-shadow:var(--shadow-card);
+}
+.divider{height:0.5px;background:var(--border);margin:12px 0}
+.tag-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:var(--r-pill);font-size:11px;font-weight:700;
+}
+.tag-blue{background:var(--brand-50);color:var(--brand)}
+.tag-green{background:var(--green-light);color:var(--green-dark)}
+.tag-orange{background:var(--orange-light);color:var(--orange-dark)}
+.tag-red{background:var(--red-light);color:var(--red-dark)}
+/* ── Pay method & goal chips (onboarding) ── */
+.pay-method-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:12px 6px;background:rgba(255,255,255,.06);
+  border:1.5px solid rgba(255,255,255,.1);border-radius:14px;
+  color:rgba(255,255,255,.6);font-size:11px;font-weight:600;
+  cursor:pointer;transition:all var(--dur);gap:4px;font-family:var(--font);
+}
+.pay-method-btn.active{background:rgba(43,62,224,.2);border-color:var(--brand);color:#fff}
+.goal-chip{
+  padding:8px 14px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);border-radius:var(--r-pill);
+  color:rgba(255,255,255,.5);font-size:12px;font-weight:600;
+  cursor:pointer;transition:all var(--dur);font-family:var(--font);
+}
+.goal-chip.active{background:rgba(43,62,224,.2);border-color:var(--brand);color:#fff}
+
+/* ── Goal type cards ── */
+.goal-type-card{
+  background:var(--surface);border:2px solid var(--border);border-radius:16px;
+  padding:18px 12px;display:flex;flex-direction:column;align-items:center;
+  cursor:pointer;transition:all var(--dur);box-shadow:var(--shadow-card);
+}
+.goal-type-card.active{border-color:var(--brand);background:var(--brand-50)}
+.goal-type-card:active{transform:scale(.97)}
+
+/* ── Biometric animations ── */
+@keyframes pulse-fp{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes pulse-ring{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.4)}}
+
+/* ── Empty state ── */
+.empty-state{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:48px 24px;text-align:center;gap:12px;
+}
+.empty-icon{font-size:52px;margin-bottom:4px}
+.empty-title{font-size:17px;font-weight:800;color:var(--text1);letter-spacing:-.01em}
+.empty-sub{font-size:13px;color:var(--text3);line-height:1.6}
+
+/* ── AI Chat interactive ── */
+.ai-typing{display:flex;align-items:center;gap:5px;padding:10px 14px;background:var(--surface);border-radius:16px;border-bottom-left-radius:4px;box-shadow:var(--shadow-card)}
+.ai-typing span{width:6px;height:6px;border-radius:50%;background:var(--text3);animation:typing-dot 1.2s ease-in-out infinite}
+.ai-typing span:nth-child(2){animation-delay:.2s}
+.ai-typing span:nth-child(3){animation-delay:.4s}
+@keyframes typing-dot{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+
+/* ══ Layout overrides ══ */
+body {
+  background: #0d0d0d;
+  min-height: 100vh;
+  display: block;
+  padding: 0;
+  margin: 0;
+  overflow: auto;
+}
+
+.canvas {
+  position: relative;
+  width: 3119px;
+  height: 3760px;
+  padding: 40px;
+}
+
+.phone-wrapper {
+  display: block;
+}
+
+.phone-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* Make every screen always visible */
+.screen {
+  display: flex !important;
+  position: relative !important;
+  inset: auto !important;
+  height: 100% !important;
+}
+
+.screen-wrap {
+  position: absolute;
+  inset: 0;
+  border-radius: 54px;
+  overflow: hidden;
+  background: #F7F7F5;
+}
+
+.iphone-frame {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Disable animations for clean static view */
+*, *::before, *::after {
+  animation-play-state: paused !important;
+  animation-duration: 0s !important;
+  transition-duration: 0s !important;
+}
+
+/* Hide loader fill so splash looks clean */
+.loader-fill { width: 60% !important; }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+    <!-- ═══ Splash ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:40px;top:40px;width:393px">
+      <div class="phone-label">1. Splash</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen dark-status" id="s-splash">
+      <div class="splash-stars" id="splash-stars"></div>
+      <div class="splash-glow splash-glow-1"></div>
+      <div class="splash-glow splash-glow-2"></div>
+      <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons" style="color:rgba(255,255,255,.8)"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;position:relative;z-index:2">
+        <div style="position:relative;width:130px;height:130px;display:flex;align-items:center;justify-content:center;margin-bottom:28px">
+          <div class="logo-ring" style="width:130px;height:130px;--rs:12s;position:absolute"></div>
+          <div class="logo-ring" style="width:158px;height:158px;--rs:20s;border-color:rgba(10,179,179,.2);animation-direction:reverse;position:absolute"></div>
+          <div class="logo-box">
+            <div class="logo-inner-box"><span class="logo-letter">B</span></div>
+          </div>
+        </div>
+        <div class="splash-title">Budgetly <span>AI</span></div>
+        <div class="splash-tagline" style="margin-top:10px">Your Proactive Financial Guardian<br>for the MENA Region</div>
+      </div>
+      <div style="position:absolute;bottom:90px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2;animation:fade-up .6s var(--ease-out) 1s both">
+        <div class="loader-track"><div class="loader-fill"></div></div>
+        <div class="loader-text">INITIALIZING GUARDIAN ENGINE</div>
+      </div>
+      <div style="position:absolute;bottom:30px;left:24px;right:24px;z-index:2;animation:fade-up .6s var(--ease-out) 2.8s both;opacity:0">
+        <button class="btn-main" onclick="goTo('s-ob1')">Get Started →</button>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Onboarding 1 ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:481px;top:40px;width:393px">
+      <div class="phone-label">2. Onboarding 1</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen dark-status onboarding-screen" id="s-ob1">
+      <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons" style="color:rgba(255,255,255,.8)"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+      <div style="position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(43,62,224,.35) 0%,transparent 70%);top:-120px;left:-10px;pointer-events:none"></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 32px 0;gap:0;position:relative;z-index:1">
+        <div class="ob-art">
+          <div class="ob-art-bg"></div>
+          <span class="ob-art-icon">🛡️</span>
+        </div>
+        <div style="font-size:28px;font-weight:800;color:#fff;text-align:center;line-height:1.25;margin-top:32px;letter-spacing:-.02em">Predict Before<br><span style="background:linear-gradient(90deg,#818cf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent">It Happens</span></div>
+        <div style="font-size:14px;color:rgba(255,255,255,.4);text-align:center;margin-top:14px;line-height:1.7">Get 48-hour alerts before bills hit your account.<br>Never be caught off guard again.</div>
+      </div>
+      <div style="padding:0 24px 48px;display:flex;flex-direction:column;gap:16px;align-items:center">
+        <div class="ob-dots"><div class="ob-dot active"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
+        <button class="btn-main" onclick="goTo('s-ob2')">Next →</button>
+        <button onclick="goTo('s-welcome')" style="background:none;border:none;color:rgba(255,255,255,.3);font-family:var(--font);font-size:13px;cursor:pointer">Skip</button>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Onboarding 2 ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:922px;top:40px;width:393px">
+      <div class="phone-label">3. Onboarding 2</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen dark-status onboarding-screen" id="s-ob2">
+      <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons" style="color:rgba(255,255,255,.8)"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+      <div style="position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(10,179,179,.3) 0%,transparent 70%);top:-100px;right:-80px;pointer-events:none"></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 32px 0;gap:0;position:relative;z-index:1">
+        <div class="ob-art" style="background:rgba(255,255,255,.04);border-color:rgba(10,179,179,.2)">
+          <div class="ob-art-bg" style="background:linear-gradient(135deg,rgba(10,179,179,.15),rgba(43,62,224,.1))"></div>
+          <span class="ob-art-icon">💰</span>
+        </div>
+        <div style="font-size:28px;font-weight:800;color:#fff;text-align:center;line-height:1.25;margin-top:32px;letter-spacing:-.02em">Kill the<br><span style="background:linear-gradient(90deg,#34d399,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Silent Drain</span></div>
+        <div style="font-size:14px;color:rgba(255,255,255,.4);text-align:center;margin-top:14px;line-height:1.7">Auto-detect forgotten subscriptions via<br>InstaPay & Vodafone Cash. One tap to cancel.</div>
+      </div>
+      <div style="padding:0 24px 48px;display:flex;flex-direction:column;gap:16px;align-items:center">
+        <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot active"></div><div class="ob-dot"></div></div>
+        <button class="btn-main" style="background:linear-gradient(135deg,var(--teal),var(--brand))" onclick="goTo('s-ob3')">Next →</button>
+        <button onclick="goTo('s-welcome')" style="background:none;border:none;color:rgba(255,255,255,.3);font-family:var(--font);font-size:13px;cursor:pointer">Skip</button>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Onboarding 3 ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:1363px;top:40px;width:393px">
+      <div class="phone-label">4. Onboarding 3</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen dark-status onboarding-screen" id="s-ob3">
+      <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons" style="color:rgba(255,255,255,.8)"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+      <div style="position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(249,160,68,.25) 0%,transparent 70%);bottom:-60px;left:-60px;pointer-events:none"></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 32px 0;gap:0;position:relative;z-index:1">
+        <div class="ob-art" style="border-color:rgba(249,160,68,.2)">
+          <div class="ob-art-bg" style="background:linear-gradient(135deg,rgba(249,160,68,.15),rgba(10,179,179,.1))"></div>
+          <span class="ob-art-icon">📈</span>
+        </div>
+        <div style="font-size:28px;font-weight:800;color:#fff;text-align:center;line-height:1.25;margin-top:32px;letter-spacing:-.02em">Prosper with<br><span style="background:linear-gradient(90deg,#fbbf24,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Smart Goals</span></div>
+        <div style="font-size:14px;color:rgba(255,255,255,.4);text-align:center;margin-top:14px;line-height:1.7">Eidiya savings, Umrah funds, or any dream.<br>AI adapts your plan to your real income.</div>
+      </div>
+      <div style="padding:0 24px 48px;display:flex;flex-direction:column;gap:16px;align-items:center">
+        <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot active" style="background:linear-gradient(90deg,#fbbf24,#34d399)"></div></div>
+        <button class="btn-main" style="background:linear-gradient(135deg,#fbbf24,#34d399);color:#0B0F1A" onclick="goTo('s-ob-setup')">Start Protecting →</button>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Setup ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:1804px;top:40px;width:393px">
+      <div class="phone-label">5. Setup</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen dark-status onboarding-screen" id="s-ob-setup">
+      <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons" style="color:rgba(255,255,255,.8)"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+      <div style="position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(43,62,224,.3) 0%,transparent 70%);top:-80px;left:50%;transform:translateX(-50%);pointer-events:none"></div>
+      <div style="flex:1;overflow-y:auto;padding:16px 28px 0;position:relative;z-index:1">
+        <div style="text-align:center;margin-bottom:28px;margin-top:8px">
+          <div style="font-size:36px;margin-bottom:12px">👋</div>
+          <div style="font-size:24px;font-weight:800;color:#fff;letter-spacing:-.02em">Let's personalize<br><span style="background:linear-gradient(90deg,#818cf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent">your guardian</span></div>
+          <div style="font-size:13px;color:rgba(255,255,255,.4);margin-top:10px;line-height:1.6">Takes 30 seconds. Helps AI give better advice.</div>
+        </div>
+        <div class="gap-12">
+          <div>
+            <div class="auth-input-label">Your Name</div>
+            <input class="auth-input" id="ob-name" placeholder="e.g. Ahmed" oninput="updateGreeting(this.value)">
+          </div>
+          <div>
+            <div class="auth-input-label">Monthly Income (EGP)</div>
+            <input class="auth-input" id="ob-income" type="number" placeholder="e.g. 15000">
+          </div>
+          <div>
+            <div class="auth-input-label">Primary Payment Method</div>
+            <div style="display:flex;gap:8px;margin-top:4px">
+              <div class="pay-method-btn active" onclick="selectPayMethod(this,'InstaPay')">
+                <i class="fa-solid fa-mobile-screen" style="font-size:16px;margin-bottom:4px"></i>
+                <span>InstaPay</span>
+              </div>
+              <div class="pay-method-btn" onclick="selectPayMethod(this,'Vodafone Cash')">
+                <span style="font-size:18px;margin-bottom:2px">📱</span>
+                <span>VF Cash</span>
+              </div>
+              <div class="pay-method-btn" onclick="selectPayMethod(this,'Bank Card')">
+                <i class="fa-solid fa-credit-card" style="font-size:16px;margin-bottom:4px"></i>
+                <span>Bank Card</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="auth-input-label">Saving Goal</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+              <div class="goal-chip active" onclick="toggleGoalChip(this)">🏠 Housing</div>
+              <div class="goal-chip" onclick="toggleGoalChip(this)">🕌 Umrah</div>
+              <div class="goal-chip" onclick="toggleGoalChip(this)">🎓 Education</div>
+              <div class="goal-chip" onclick="toggleGoalChip(this)">🚗 Car</div>
+              <div class="goal-chip" onclick="toggleGoalChip(this)">💰 Emergency Fund</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:20px 28px 44px">
+        <button class="btn-main" onclick="goTo('s-welcome')">Continue →</button>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Biometric ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:2245px;top:40px;width:393px">
+      <div class="phone-label">6. Biometric</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen dark-status auth-screen" id="s-biometric">
+      <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons" style="color:rgba(255,255,255,.8)"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+      <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(43,62,224,.3) 0%,transparent 70%);top:-60px;left:50%;transform:translateX(-50%);pointer-events:none"></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 32px;position:relative;z-index:1;gap:0">
+        <div style="width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;margin-bottom:28px;position:relative">
+          <i class="fa-solid fa-fingerprint" style="font-size:52px;color:var(--brand);animation:pulse-fp 2s ease-in-out infinite"></i>
+          <div style="position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(43,62,224,.3);animation:pulse-ring 2s ease-out infinite"></div>
+        </div>
+        <div style="font-size:24px;font-weight:800;color:#fff;text-align:center;letter-spacing:-.02em;margin-bottom:10px">Enable Face ID<br>or Fingerprint</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.4);text-align:center;line-height:1.7;margin-bottom:40px">Sign in instantly next time.<br>Your data stays on your device.</div>
+        <div style="width:100%;display:flex;flex-direction:column;gap:12px">
+          <button class="btn-main" onclick="simulateBiometric()">Enable Biometrics</button>
+          <button onclick="goTo('s-scanning')" class="btn-ghost-dark">Skip for Now</button>
+        </div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Health Score ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:2686px;top:40px;width:393px">
+      <div class="phone-label">7. Health Score</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen light-status" id="s-health" style="background:#F7F7F5">
+      <div style="background:var(--surface);flex-shrink:0;padding-top:8px;border-bottom:0.5px solid var(--border)">
+        <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:6px 20px 14px">
+          <button class="back-btn" onclick="goTo('s-dashboard',true)"><i class="fa-solid fa-chevron-left" style="font-size:13px"></i></button>
+          <span class="back-title">Financial Health Score</span>
+        </div>
+      </div>
+      <div class="screen-body" style="padding:20px 16px;gap:14px;display:flex;flex-direction:column">
+        <!-- Score ring -->
+        <div style="background:linear-gradient(135deg,#0B0F1A,#1a2035);border-radius:20px;padding:28px;text-align:center;position:relative;overflow:hidden">
+          <div style="position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(43,62,224,.3),transparent 70%);top:-60px;left:50%;transform:translateX(-50%)"></div>
+          <div style="position:relative">
+            <svg viewBox="0 0 120 120" style="width:120px;height:120px;margin:0 auto;display:block">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="url(#healthGrad)" stroke-width="10" stroke-dasharray="219.9 314.16" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+              <defs><linearGradient id="healthGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#34d399"/></linearGradient></defs>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <div style="font-size:30px;font-weight:800;color:#fff;letter-spacing:-.03em">78</div>
+              <div style="font-size:10px;color:rgba(255,255,255,.4);font-weight:600;letter-spacing:.05em">GOOD</div>
+            </div>
+          </div>
+          <div style="font-size:14px;color:rgba(255,255,255,.6);margin-top:12px">Your score is <strong style="color:#fbbf24">above average</strong> for MENA users</div>
+        </div>
+        <!-- Breakdown -->
+        <div style="background:var(--surface);border-radius:16px;padding:16px;box-shadow:var(--shadow-card)">
+          <div style="font-size:13px;font-weight:800;color:var(--text1);margin-bottom:14px">Score Breakdown</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;color:var(--text1)">Saving Rate</span><span style="font-size:13px;font-weight:700;color:var(--green)">90/100</span></div><div style="height:6px;background:rgba(0,0,0,.06);border-radius:10px;overflow:hidden"><div style="height:100%;width:90%;background:linear-gradient(90deg,var(--green),#34d399);border-radius:10px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;color:var(--text1)">Bill Payment</span><span style="font-size:13px;font-weight:700;color:var(--green)">85/100</span></div><div style="height:6px;background:rgba(0,0,0,.06);border-radius:10px;overflow:hidden"><div style="height:100%;width:85%;background:linear-gradient(90deg,var(--teal),var(--green));border-radius:10px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;color:var(--text1)">Subscription Control</span><span style="font-size:13px;font-weight:700;color:var(--orange)">60/100</span></div><div style="height:6px;background:rgba(0,0,0,.06);border-radius:10px;overflow:hidden"><div style="height:100%;width:60%;background:linear-gradient(90deg,var(--orange),#fbbf24);border-radius:10px"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;color:var(--text1)">Budget Adherence</span><span style="font-size:13px;font-weight:700;color:var(--orange)">72/100</span></div><div style="height:6px;background:rgba(0,0,0,.06);border-radius:10px;overflow:hidden"><div style="height:100%;width:72%;background:linear-gradient(90deg,var(--brand),var(--brand-200));border-radius:10px"></div></div></div>
+          </div>
+        </div>
+        <!-- AI tip -->
+        <div style="background:var(--brand-50);border:1px solid var(--brand-100);border-radius:16px;padding:16px;display:flex;gap:12px">
+          <div style="width:36px;height:36px;background:var(--brand);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-solid fa-robot" style="color:#fff;font-size:14px"></i></div>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--brand-dark);margin-bottom:5px">How to reach 90+</div>
+            <div style="font-size:13px;color:var(--text1);line-height:1.55">Cancel 1-2 unused subscriptions and keep your Entertainment budget under 80% for 2 months. Score will jump to <strong style="color:var(--green)">~91</strong>.</div>
+          </div>
+        </div>
+        <div style="height:8px"></div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Add Goal ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:40px;top:972px;width:393px">
+      <div class="phone-label">8. Add Goal</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen light-status" id="s-add-goal" style="background:#F7F7F5">
+      <div style="background:var(--surface);flex-shrink:0;padding-top:8px;border-bottom:0.5px solid var(--border)">
+        <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 20px 14px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <button class="back-btn" onclick="goTo('s-wealth',true)"><i class="fa-solid fa-chevron-left" style="font-size:13px"></i></button>
+            <span class="back-title">New Goal</span>
+          </div>
+          <span style="font-size:13px;color:var(--text3)">Step 1 of 2</span>
+        </div>
+      </div>
+      <div class="screen-body" style="padding:20px 16px;gap:16px;display:flex;flex-direction:column">
+        <div style="font-size:15px;font-weight:700;color:var(--text1);margin-bottom:4px">Choose a goal type</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="goal-type-card active" onclick="selectGoalType(this)">
+            <span style="font-size:28px">🏠</span>
+            <span style="font-size:13px;font-weight:700;color:var(--text1);margin-top:6px">Housing</span>
+          </div>
+          <div class="goal-type-card" onclick="selectGoalType(this)">
+            <span style="font-size:28px">🕌</span>
+            <span style="font-size:13px;font-weight:700;color:var(--text1);margin-top:6px">Umrah / Hajj</span>
+          </div>
+          <div class="goal-type-card" onclick="selectGoalType(this)">
+            <span style="font-size:28px">🎓</span>
+            <span style="font-size:13px;font-weight:700;color:var(--text1);margin-top:6px">Education</span>
+          </div>
+          <div class="goal-type-card" onclick="selectGoalType(this)">
+            <span style="font-size:28px">🚗</span>
+            <span style="font-size:13px;font-weight:700;color:var(--text1);margin-top:6px">Vehicle</span>
+          </div>
+          <div class="goal-type-card" onclick="selectGoalType(this)">
+            <span style="font-size:28px">💰</span>
+            <span style="font-size:13px;font-weight:700;color:var(--text1);margin-top:6px">Emergency Fund</span>
+          </div>
+          <div class="goal-type-card" onclick="selectGoalType(this)">
+            <span style="font-size:28px">✨</span>
+            <span style="font-size:13px;font-weight:700;color:var(--text1);margin-top:6px">Custom</span>
+          </div>
+        </div>
+        <div style="background:var(--surface);border-radius:16px;padding:16px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:14px">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">Goal Name</div>
+            <input style="width:100%;padding:13px 14px;background:rgba(0,0,0,.04);border:1px solid var(--border);border-radius:12px;font-family:var(--font);font-size:14px;color:var(--text1);outline:none" placeholder="e.g. House Down Payment">
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">Target Amount (EGP)</div>
+            <input type="number" style="width:100%;padding:13px 14px;background:rgba(0,0,0,.04);border:1px solid var(--border);border-radius:12px;font-family:var(--font);font-size:14px;color:var(--text1);outline:none" placeholder="80,000">
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">Target Date</div>
+            <input type="month" style="width:100%;padding:13px 14px;background:rgba(0,0,0,.04);border:1px solid var(--border);border-radius:12px;font-family:var(--font);font-size:14px;color:var(--text1);outline:none">
+          </div>
+        </div>
+        <div style="background:var(--brand-50);border:1px solid var(--brand-100);border-radius:14px;padding:14px;display:flex;gap:10px;align-items:center">
+          <i class="fa-solid fa-robot" style="color:var(--brand);font-size:16px;flex-shrink:0"></i>
+          <div style="font-size:12px;color:var(--text1);line-height:1.5">AI will calculate how much to save monthly based on your income and expenses.</div>
+        </div>
+        <div style="height:8px"></div>
+      </div>
+      <div style="padding:0 16px 44px;flex-shrink:0">
+        <button class="btn-main" onclick="goTo('s-goal-success')">Create Goal →</button>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Goal Success ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:481px;top:972px;width:393px">
+      <div class="phone-label">9. Goal Success</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen light-status" id="s-goal-success" style="background:#F0FFF8">
+      <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center">
+        <div style="width:100px;height:100px;background:linear-gradient(135deg,var(--brand),var(--teal));border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:24px;box-shadow:0 0 40px rgba(43,62,224,.3)">
+          <i class="fa-solid fa-bullseye" style="font-size:42px;color:#fff"></i>
+        </div>
+        <div style="font-size:26px;font-weight:800;color:#14532d;letter-spacing:-.025em">Goal Created!</div>
+        <div style="font-size:14px;color:#166534;margin-top:12px;line-height:1.65">Your AI guardian will track your progress<br>and adjust your saving plan automatically.</div>
+        <div style="margin-top:24px;padding:16px 20px;background:#dcfce7;border-radius:16px;border:1px solid #86efac;width:100%">
+          <div style="font-size:11px;font-weight:800;color:#166534;letter-spacing:.08em;text-transform:uppercase">AI Recommendation</div>
+          <div style="font-size:14px;font-weight:600;color:#14532d;margin-top:4px">Save EGP 1,200/month → Goal in 18 months 🎯</div>
+        </div>
+        <button onclick="goTo('s-wealth')" class="btn-main" style="margin-top:24px;width:100%;background:linear-gradient(135deg,var(--brand),var(--teal))">View My Goals</button>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Insights ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:922px;top:972px;width:393px">
+      <div class="phone-label">10. Insights</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen light-status" id="s-insights" style="background:#F7F7F5">
+      <div style="background:var(--surface);flex-shrink:0;padding-top:8px;border-bottom:0.5px solid var(--border)">
+        <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:6px 20px 14px">
+          <button class="back-btn" onclick="goTo('s-dashboard',true)"><i class="fa-solid fa-chevron-left" style="font-size:13px"></i></button>
+          <span class="back-title">Spending Insights</span>
+        </div>
+      </div>
+      <div class="screen-body" style="padding:16px;gap:14px;display:flex;flex-direction:column">
+        <!-- Month selector -->
+        <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow-card)">
+          <i class="fa-solid fa-chevron-left" style="color:var(--text3);cursor:pointer;padding:4px 8px"></i>
+          <span style="font-size:14px;font-weight:700;color:var(--text1)">April 2025</span>
+          <i class="fa-solid fa-chevron-right" style="color:var(--text3);cursor:pointer;padding:4px 8px"></i>
+        </div>
+        <!-- Visual chart -->
+        <div style="background:var(--surface);border-radius:16px;padding:16px;box-shadow:var(--shadow-card)">
+          <div style="font-size:13px;font-weight:800;color:var(--text1);margin-bottom:16px">Spending by Category</div>
+          <div style="display:flex;align-items:flex-end;gap:8px;height:100px;margin-bottom:12px">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="width:100%;background:linear-gradient(180deg,var(--brand),var(--brand-200));border-radius:6px 6px 0 0;height:85%"></div>
+              <div style="font-size:9px;color:var(--text3);font-weight:600">Food</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="width:100%;background:linear-gradient(180deg,var(--orange),#fbbf24);border-radius:6px 6px 0 0;height:70%"></div>
+              <div style="font-size:9px;color:var(--text3);font-weight:600">Entertain</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="width:100%;background:linear-gradient(180deg,var(--teal),#34d399);border-radius:6px 6px 0 0;height:45%"></div>
+              <div style="font-size:9px;color:var(--text3);font-weight:600">Transport</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="width:100%;background:linear-gradient(180deg,#a855f7,#818cf8);border-radius:6px 6px 0 0;height:30%"></div>
+              <div style="font-size:9px;color:var(--text3);font-weight:600">Subs</div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+              <div style="width:100%;background:linear-gradient(180deg,var(--red),#f87171);border-radius:6px 6px 0 0;height:20%"></div>
+              <div style="font-size:9px;color:var(--text3);font-weight:600">Utilities</div>
+            </div>
+          </div>
+        </div>
+        <!-- Category breakdown -->
+        <div style="background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-card)">
+          <div style="padding:14px 16px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+            <div style="display:flex;align-items:center;gap:10px"><div style="width:10px;height:10px;border-radius:3px;background:var(--brand)"></div><span style="font-size:13px;color:var(--text1)">Food & Grocery</span></div>
+            <div style="text-align:right"><div style="font-size:13px;font-weight:700;color:var(--text1)">EGP 4,200</div><div style="font-size:11px;color:var(--text3)">51% of spending</div></div>
+          </div>
+          <div style="padding:14px 16px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+            <div style="display:flex;align-items:center;gap:10px"><div style="width:10px;height:10px;border-radius:3px;background:var(--orange)"></div><span style="font-size:13px;color:var(--text1)">Entertainment</span></div>
+            <div style="text-align:right"><div style="font-size:13px;font-weight:700;color:var(--orange)">EGP 3,825</div><div style="font-size:11px;color:var(--orange-dark)">↑ 85% of budget!</div></div>
+          </div>
+          <div style="padding:14px 16px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+            <div style="display:flex;align-items:center;gap:10px"><div style="width:10px;height:10px;border-radius:3px;background:var(--teal)"></div><span style="font-size:13px;color:var(--text1)">Transport</span></div>
+            <div style="text-align:right"><div style="font-size:13px;font-weight:700;color:var(--text1)">EGP 1,800</div><div style="font-size:11px;color:var(--text3)">72% of budget</div></div>
+          </div>
+          <div style="padding:14px 16px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+            <div style="display:flex;align-items:center;gap:10px"><div style="width:10px;height:10px;border-radius:3px;background:#a855f7"></div><span style="font-size:13px;color:var(--text1)">Subscriptions</span></div>
+            <div style="text-align:right"><div style="font-size:13px;font-weight:700;color:var(--text1)">EGP 272</div><div style="font-size:11px;color:var(--text3)">8 active</div></div>
+          </div>
+          <div style="padding:14px 16px;display:flex;justify-content:space-between;align-items:center">
+            <div style="display:flex;align-items:center;gap:10px"><div style="width:10px;height:10px;border-radius:3px;background:var(--red)"></div><span style="font-size:13px;color:var(--text1)">Utilities</span></div>
+            <div style="text-align:right"><div style="font-size:13px;font-weight:700;color:var(--text1)">EGP 420</div><div style="font-size:11px;color:var(--text3)">On track ✓</div></div>
+          </div>
+        </div>
+        <!-- Over budget warning -->
+        <div style="background:var(--orange-light);border:1.5px solid var(--orange);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center">
+          <i class="fa-solid fa-triangle-exclamation" style="color:var(--orange-dark);font-size:20px;flex-shrink:0"></i>
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--orange-dark)">Entertainment nearing limit</div>
+            <div style="font-size:11px;color:var(--orange-dark);opacity:.85;margin-top:2px">EGP 675 left for 12 days. Slow down spending.</div>
+          </div>
+        </div>
+        <div style="height:8px"></div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Welcome ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:1363px;top:972px;width:393px">
+      <div class="phone-label">11. Welcome</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen dark-status" id="s-welcome" style="background:#0B0F1A">
+      <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons" style="color:rgba(255,255,255,.8)"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+      <div style="position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(43,62,224,.3) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-55%);pointer-events:none"></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;padding:40px 32px 0;position:relative;z-index:1">
+        <div class="logo-box" style="width:80px;height:80px;border-radius:22px;margin-bottom:28px">
+          <div class="logo-inner-box" style="width:50px;height:50px;border-radius:14px"><span class="logo-letter" style="font-size:22px">B</span></div>
+        </div>
+        <div style="font-size:32px;font-weight:800;color:#fff;text-align:center;letter-spacing:-.025em;line-height:1.2">Welcome to<br><span style="background:linear-gradient(90deg,#818cf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Budgetly AI</span></div>
+        <div style="font-size:13px;color:rgba(255,255,255,.4);text-align:center;margin-top:14px;line-height:1.7">Your financial guardian is ready.<br>Let's get you set up in 2 minutes.</div>
+      </div>
+      <div style="padding:0 24px 48px;display:flex;flex-direction:column;gap:12px">
+        <button class="btn-main" onclick="goTo('s-signup')">Create Account</button>
+        <button class="btn-ghost-dark" onclick="goTo('s-login')">Sign In</button>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Sign Up ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:1804px;top:972px;width:393px">
+      <div class="phone-label">12. Sign Up</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen dark-status auth-screen" id="s-signup">
+      <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons" style="color:rgba(255,255,255,.8)"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+      <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(43,62,224,.25) 0%,transparent 70%);top:-80px;right:-60px;pointer-events:none"></div>
+      <div style="flex:1;overflow-y:auto;padding:8px 28px 0">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:24px">
+          <button onclick="goTo('s-welcome')" style="background:none;border:none;color:rgba(255,255,255,.6);font-size:22px;cursor:pointer;padding:4px">‹</button>
+        </div>
+        <div style="font-size:28px;font-weight:800;color:#fff;letter-spacing:-.02em;margin-bottom:6px">Create Account</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.4);margin-bottom:28px">Join 50,000+ MENA users protecting their finances</div>
+        <div class="gap-12">
+          <div><div class="auth-input-label">Full Name</div><input class="auth-input" placeholder="Ahmed Mohamed"></div>
+          <div><div class="auth-input-label">Phone Number</div><input class="auth-input" placeholder="+20 1XX XXX XXXX"></div>
+          <div><div class="auth-input-label">Email</div><input class="auth-input" type="email" placeholder="ahmed@example.com"></div>
+          <div><div class="auth-input-label">Password</div><input class="auth-input" type="password" placeholder="••••••••"></div>
+        </div>
+      </div>
+      <div style="padding:20px 28px 44px;display:flex;flex-direction:column;gap:14px">
+        <button class="btn-main" onclick="goTo('s-permissions')">Create Account →</button>
+        <div style="text-align:center;font-size:13px;color:rgba(255,255,255,.3)">Already have an account? <span onclick="goTo('s-login')" style="color:#818cf8;cursor:pointer;font-weight:600">Sign In</span></div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Login ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:2245px;top:972px;width:393px">
+      <div class="phone-label">13. Login</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen dark-status auth-screen" id="s-login">
+      <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons" style="color:rgba(255,255,255,.8)"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+      <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(43,62,224,.25) 0%,transparent 70%);top:-80px;right:-60px;pointer-events:none"></div>
+      <div style="flex:1;padding:8px 28px 0">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:24px">
+          <button onclick="goTo('s-welcome')" style="background:none;border:none;color:rgba(255,255,255,.6);font-size:22px;cursor:pointer;padding:4px">‹</button>
+        </div>
+        <div style="font-size:28px;font-weight:800;color:#fff;letter-spacing:-.02em;margin-bottom:6px">Welcome Back</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.4);margin-bottom:32px">Your guardian missed you 🛡️</div>
+        <div class="gap-12">
+          <div><div class="auth-input-label">Email or Phone</div><input class="auth-input" placeholder="ahmed@example.com"></div>
+          <div>
+            <div class="auth-input-label" style="display:flex;justify-content:space-between"><span>Password</span><span style="color:#818cf8;cursor:pointer;font-size:11px">Forgot?</span></div>
+            <input class="auth-input" type="password" placeholder="••••••••">
+          </div>
+          <div onclick="goTo('s-permissions')" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;cursor:pointer;transition:background var(--dur-fast)">
+            <div style="width:42px;height:42px;background:linear-gradient(135deg,rgba(43,62,224,.3),rgba(10,179,179,.3));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px">👆</div>
+            <div><div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.9)">Face ID / Fingerprint</div><div style="font-size:11px;color:rgba(255,255,255,.35);margin-top:2px">Quick biometric login</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:20px 28px 44px;display:flex;flex-direction:column;gap:14px">
+        <button class="btn-main" onclick="goTo('s-permissions')">Sign In →</button>
+        <div style="text-align:center;font-size:13px;color:rgba(255,255,255,.3)">New to Budgetly? <span onclick="goTo('s-signup')" style="color:#818cf8;cursor:pointer;font-weight:600">Create Account</span></div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Permissions ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:2686px;top:972px;width:393px">
+      <div class="phone-label">14. Permissions</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen dark-status auth-screen" id="s-permissions">
+      <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons" style="color:rgba(255,255,255,.8)"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+      <div style="position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(10,179,179,.25) 0%,transparent 70%);top:-80px;left:50%;transform:translateX(-50%);pointer-events:none"></div>
+      <div style="flex:1;overflow-y:auto;padding:12px 28px 0;position:relative;z-index:1">
+        <div style="text-align:center;margin-bottom:24px">
+          <div style="font-size:44px;margin-bottom:14px">🔒</div>
+          <div style="font-size:24px;font-weight:800;color:#fff;letter-spacing:-.02em;margin-bottom:8px">Read-Only Access</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.4);line-height:1.7">We never store card data. All access is OAuth 2.0<br>read-only — you're always in control.</div>
+        </div>
+        <div class="gap-10">
+          <div style="padding:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;display:flex;align-items:center;gap:14px">
+            <div style="font-size:24px">📱</div>
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.9)">SMS Access</div><div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:2px">Read bank transaction SMS only</div></div>
+            <div style="width:24px;height:24px;background:linear-gradient(135deg,var(--brand),var(--teal));border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-solid fa-check" style="color:#fff;font-size:11px"></i></div>
+          </div>
+          <div style="padding:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;display:flex;align-items:center;gap:14px">
+            <div style="font-size:24px">📧</div>
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.9)">Email Access</div><div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:2px">Detect subscriptions via email receipts</div></div>
+            <div style="width:24px;height:24px;background:linear-gradient(135deg,var(--brand),var(--teal));border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-solid fa-check" style="color:#fff;font-size:11px"></i></div>
+          </div>
+          <div style="padding:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;display:flex;align-items:center;gap:14px">
+            <div style="font-size:24px">🔔</div>
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.9)">Notifications</div><div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:2px">Predictive alerts before bills hit</div></div>
+            <div style="width:24px;height:24px;background:linear-gradient(135deg,var(--brand),var(--teal));border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-solid fa-check" style="color:#fff;font-size:11px"></i></div>
+          </div>
+        </div>
+      </div>
+      <div style="padding:20px 28px 44px">
+        <button class="btn-main" onclick="goTo('s-biometric')">Grant Access →</button>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Scanning ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:40px;top:1904px;width:393px">
+      <div class="phone-label">15. Scanning</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen dark-status auth-screen" id="s-scanning">
+      <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons" style="color:rgba(255,255,255,.8)"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 28px">
+        <div style="position:relative;width:160px;height:160px;margin-bottom:32px">
+          <svg viewBox="0 0 160 160" style="position:absolute;inset:0;animation:spin-ring 3s linear infinite;width:160px;height:160px">
+            <circle cx="80" cy="80" r="70" fill="none" stroke="url(#sg1)" stroke-width="4" stroke-dasharray="220 220" stroke-linecap="round"/>
+            <defs><linearGradient id="sg1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2B3EE0"/><stop offset="100%" stop-color="#0AB3B3"/></linearGradient></defs>
+          </svg>
+          <div style="position:absolute;inset:18px;background:rgba(255,255,255,.04);border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.08);font-size:52px">🔍</div>
+        </div>
+        <div style="font-size:24px;font-weight:800;color:#fff;text-align:center;letter-spacing:-.02em;margin-bottom:10px">Scanning Your Data</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.4);text-align:center;line-height:1.7;margin-bottom:32px">Analyzing 30 days of transactions<br>to build your financial profile…</div>
+        <div style="width:100%;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:rgba(255,255,255,.05);border-radius:12px">
+            <span style="font-size:13px;color:rgba(255,255,255,.6)">Transactions found</span>
+            <span style="font-size:13px;font-weight:700;color:#34d399">247 ✓</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:rgba(255,255,255,.05);border-radius:12px">
+            <span style="font-size:13px;color:rgba(255,255,255,.6)">Subscriptions detected</span>
+            <span style="font-size:13px;font-weight:700;color:#fbbf24">8 found</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:rgba(255,255,255,.05);border-radius:12px">
+            <span style="font-size:13px;color:rgba(255,255,255,.6)">Bills upcoming</span>
+            <span style="font-size:13px;font-weight:700;color:#f87171">3 alerts!</span>
+          </div>
+        </div>
+      </div>
+      <div style="padding:0 28px 44px">
+        <button class="btn-main" onclick="goTo('s-dashboard')">View My Dashboard →</button>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Dashboard ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:481px;top:1904px;width:393px">
+      <div class="phone-label">16. Dashboard</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen light-status" id="s-dashboard" style="background:#F7F7F5">
+      <div class="dash-header">
+        <div class="dash-header-glow"></div>
+        <div class="status-bar" style="height:50px;padding-bottom:0"><span class="status-time" style="color:rgba(255,255,255,.8)">9:41</span><div class="status-icons" style="color:rgba(255,255,255,.7)"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+        <div class="row-between" style="margin-top:8px;position:relative">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="logo-box" style="width:34px;height:34px;border-radius:10px"><span class="logo-letter" style="font-size:14px">B</span></div>
+            <span style="font-size:15px;font-weight:700;color:#fff">Budgetly AI</span>
+          </div>
+          <div style="display:flex;gap:14px;align-items:center">
+            <div style="position:relative;cursor:pointer" onclick="goTo('s-notifications')">
+              <i class="fa-solid fa-bell" style="font-size:18px;color:rgba(255,255,255,.7)"></i>
+              <span class="notif-badge" style="position:absolute;top:-5px;right:-5px;width:16px;height:16px;background:var(--red);border-radius:50%;font-size:9px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--font)">3</span>
+            </div>
+            <i class="fa-solid fa-gear" style="font-size:18px;color:rgba(255,255,255,.7);cursor:pointer" onclick="goTo('s-settings')"></i>
+          </div>
+        </div>
+        <div style="margin-top:18px;position:relative">
+          <div class="dash-greeting">GOOD MORNING, AHMED 👋</div>
+          <div class="dash-balance">EGP 24,350<span class="dash-balance-cents">.00</span></div>
+          <div class="dash-change"><i class="fa-solid fa-arrow-trend-up" style="font-size:11px"></i> EGP 1,240 more than last month</div>
+        </div>
+        <div class="stat-pills">
+          <div class="stat-pill" onclick="goTo('s-insights')" style="cursor:pointer"><div class="stat-pill-label">Income</div><div class="stat-pill-value" style="color:#34d399">12,500</div></div>
+          <div class="stat-pill" onclick="goTo('s-insights')" style="cursor:pointer"><div class="stat-pill-label">Expenses</div><div class="stat-pill-value" style="color:#f87171">8,260</div></div>
+          <div class="stat-pill" onclick="goTo('s-health')" style="cursor:pointer"><div class="stat-pill-label">Health ⓘ</div><div class="stat-pill-value" style="color:#fbbf24">78/100</div></div>
+        </div>
+      </div>
+      <div class="screen-body" style="padding:14px;display:flex;flex-direction:column;gap:12px">
+        <!-- Alert -->
+        <div class="alert-card" onclick="goTo('s-alert-detail')">
+          <i class="fa-solid fa-triangle-exclamation" style="font-size:26px;color:#f59e0b;flex-shrink:0;margin-top:2px"></i>
+          <div style="flex:1">
+            <div class="alert-badge">Predictive Alert — 48H</div>
+            <div class="alert-title">Netflix renewal in 2 days</div>
+            <div class="alert-sub">EGP 89 — Balance OK ✓</div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="alert-btn alert-btn-cancel" onclick="event.stopPropagation();goTo('s-cancel-confirm')">Cancel Sub</button>
+              <button class="alert-btn alert-btn-snooze" onclick="event.stopPropagation();goTo('s-snooze')">Snooze 24h</button>
+            </div>
+          </div>
+        </div>
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <div class="quick-action" onclick="goTo('s-ai')">
+            <div class="quick-action-icon" style="background:linear-gradient(135deg,var(--brand-50),#e0e7ff)"><i class="fa-solid fa-robot" style="color:var(--brand);font-size:20px"></i></div>
+            <span class="quick-action-label">Ask AI</span>
+          </div>
+          <div class="quick-action">
+            <div class="quick-action-icon" style="background:linear-gradient(135deg,var(--green-light),#bbf7d0)"><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--green);font-size:20px"></i></div>
+            <span class="quick-action-label">What-If</span>
+          </div>
+          <div class="quick-action" onclick="goTo('s-wealth')">
+            <div class="quick-action-icon" style="background:linear-gradient(135deg,var(--orange-light),#fed7aa)"><i class="fa-solid fa-bullseye" style="color:var(--orange);font-size:20px"></i></div>
+            <span class="quick-action-label">Goals</span>
+          </div>
+          <div class="quick-action" onclick="goTo('s-subs')">
+            <div class="quick-action-icon" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8)"><i class="fa-solid fa-repeat" style="color:#ec4899;font-size:20px"></i></div>
+            <span class="quick-action-label">Subs</span>
+          </div>
+        </div>
+        <!-- Transactions -->
+        <div class="row-between"><span class="dash-section-title">Recent Transactions</span><span class="dash-see-all" onclick="goTo('s-transactions')">See all →</span></div>
+        <div class="tx-card">
+          <div class="tx-row">
+            <div class="tx-icon" style="background:#fee2e2"><span style="font-size:18px">🛒</span></div>
+            <div style="flex:1"><div class="tx-name">Carrefour</div><div class="tx-meta">Today · Food & Grocery</div></div>
+            <div class="tx-amount" style="color:var(--red)">-340</div>
+          </div>
+          <div class="tx-row">
+            <div class="tx-icon" style="background:#dcfce7"><span style="font-size:18px">💳</span></div>
+            <div style="flex:1"><div class="tx-name">InstaPay Transfer</div><div class="tx-meta">Yesterday · Income</div></div>
+            <div class="tx-amount" style="color:var(--green)">+5,000</div>
+          </div>
+          <div class="tx-row">
+            <div class="tx-icon" style="background:var(--brand-50)"><span style="font-size:18px">📺</span></div>
+            <div style="flex:1"><div class="tx-name">Netflix</div><div class="tx-meta">Apr 25 · Subscription</div></div>
+            <div class="tx-amount" style="color:var(--red)">-89</div>
+          </div>
+          <div class="tx-row">
+            <div class="tx-icon" style="background:#fef9c3"><span style="font-size:18px">⚡</span></div>
+            <div style="flex:1"><div class="tx-name">Electricity Bill</div><div class="tx-meta">Apr 24 · Utilities</div></div>
+            <div class="tx-amount" style="color:var(--red)">-420</div>
+          </div>
+        </div>
+        <div class="card-surface" onclick="goTo('s-insights')" style="cursor:pointer">
+          <div class="row-between" style="margin-bottom:14px">
+            <span class="dash-section-title">Budget Overview</span>
+            <span class="tag-pill tag-blue">April →</span>
+          </div>
+          <div class="gap-10">
+            <div>
+              <div class="row-between" style="margin-bottom:6px"><span style="font-size:13px;color:var(--text1)">Entertainment</span><span style="font-size:12px;color:var(--orange-dark);font-weight:700">3,825 / 4,500 ⚠</span></div>
+              <div style="height:6px;background:rgba(0,0,0,.06);border-radius:10px;overflow:hidden"><div style="height:100%;width:85%;background:linear-gradient(90deg,var(--orange),#fbbf24);border-radius:10px"></div></div>
+            </div>
+            <div>
+              <div class="row-between" style="margin-bottom:6px"><span style="font-size:13px;color:var(--text1)">Food & Dining</span><span style="font-size:12px;color:var(--text3)">4,200 / 6,000</span></div>
+              <div style="height:6px;background:rgba(0,0,0,.06);border-radius:10px;overflow:hidden"><div style="height:100%;width:70%;background:linear-gradient(90deg,var(--green),#34d399);border-radius:10px"></div></div>
+            </div>
+            <div>
+              <div class="row-between" style="margin-bottom:6px"><span style="font-size:13px;color:var(--text1)">Transportation</span><span style="font-size:12px;color:var(--text3)">1,800 / 2,500</span></div>
+              <div style="height:6px;background:rgba(0,0,0,.06);border-radius:10px;overflow:hidden"><div style="height:100%;width:72%;background:linear-gradient(90deg,var(--brand),var(--brand-200));border-radius:10px"></div></div>
+            </div>
+          </div>
+          <div style="margin-top:12px;padding:10px 12px;background:var(--orange-light);border-radius:10px;display:flex;align-items:center;gap:8px">
+            <i class="fa-solid fa-triangle-exclamation" style="color:var(--orange-dark);font-size:13px"></i>
+            <span style="font-size:12px;font-weight:600;color:var(--orange-dark)">Entertainment at 85% — EGP 675 left for 12 days</span>
+          </div>
+        </div>
+        <div style="height:20px"></div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item active" onclick="goTo('s-dashboard')"><div class="nav-icon"><i class="fa-solid fa-house" style="color:var(--brand)"></i></div><span class="nav-label" style="color:var(--brand)">Home</span></div>
+        <div class="nav-item" onclick="goTo('s-transactions')"><div class="nav-icon"><i class="fa-solid fa-credit-card" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Trans.</span></div>
+        <div class="nav-item" onclick="goTo('s-ai')"><div class="nav-icon"><i class="fa-solid fa-robot" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">AI</span></div>
+        <div class="nav-item" onclick="goTo('s-wealth')"><div class="nav-icon"><i class="fa-solid fa-chart-pie" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Wealth</span></div>
+        <div class="nav-item" onclick="goTo('s-profile')"><div class="nav-icon"><i class="fa-solid fa-circle-user" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Profile</span></div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Alert Detail ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:922px;top:1904px;width:393px">
+      <div class="phone-label">17. Alert Detail</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen light-status" id="s-alert-detail" style="background:#F7F7F5">
+      <div style="background:var(--surface);flex-shrink:0;padding-top:8px;border-bottom:0.5px solid var(--border)">
+        <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:6px 20px 14px">
+          <button class="back-btn" onclick="goTo('s-dashboard')"><i class="fa-solid fa-chevron-left" style="font-size:13px"></i></button>
+          <span class="back-title">Alert Details</span>
+        </div>
+      </div>
+      <div class="screen-body" style="padding:16px;gap:12px;display:flex;flex-direction:column">
+        <div style="background:#fffbeb;border:1.5px solid #fbbf24;border-radius:18px;padding:22px;text-align:center;box-shadow:0 2px 12px rgba(251,191,36,.15)">
+          <i class="fa-solid fa-triangle-exclamation" style="font-size:44px;color:#f59e0b;margin-bottom:10px;display:block"></i>
+          <div style="font-size:10px;font-weight:800;color:#92400e;letter-spacing:.1em;text-transform:uppercase">Predictive Alert</div>
+          <div style="font-size:22px;font-weight:800;color:#78350f;margin-top:6px;letter-spacing:-.02em">Netflix Renewal</div>
+          <div style="font-size:13px;color:#92400e;margin-top:4px">Scheduled in <strong>48 hours</strong></div>
+          <div style="margin-top:14px;padding:14px;background:rgba(251,191,36,.15);border-radius:12px">
+            <div style="font-size:26px;font-weight:800;color:#78350f;letter-spacing:-.02em">EGP 89.00</div>
+            <div style="font-size:11px;color:#92400e;margin-top:2px">Monthly subscription</div>
+          </div>
+        </div>
+        <div class="card-surface">
+          <div class="row-between" style="padding:8px 0;border-bottom:0.5px solid var(--border)"><span style="font-size:13px;color:var(--text2)">Current Balance</span><span style="font-size:13px;font-weight:700;color:var(--green)">EGP 24,350 ✓</span></div>
+          <div class="row-between" style="padding:8px 0;border-bottom:0.5px solid var(--border)"><span style="font-size:13px;color:var(--text2)">After Charge</span><span style="font-size:13px;font-weight:700;color:var(--text1)">EGP 24,261</span></div>
+          <div class="row-between" style="padding:8px 0;border-bottom:0.5px solid var(--border)"><span style="font-size:13px;color:var(--text2)">Subscribed Since</span><span style="font-size:13px;font-weight:600;color:var(--text1)">Jan 2023</span></div>
+          <div class="row-between" style="padding:8px 0"><span style="font-size:13px;color:var(--text2)">Total Paid</span><span style="font-size:13px;font-weight:700;color:var(--red)">EGP 1,691</span></div>
+        </div>
+        <div class="card-surface" style="background:#fef2f2;border:1px solid #fecaca;box-shadow:none">
+          <div style="font-size:12px;font-weight:700;color:#dc2626;margin-bottom:6px"><i class="fa-solid fa-robot" style="margin-right:5px"></i>AI Analysis</div>
+          <div style="font-size:13px;color:#7f1d1d;line-height:1.6">You've used Netflix <strong>3 times</strong> this month. At EGP 89/month, each session costs ~EGP 30. Consider if this is worth it.</div>
+        </div>
+        <div class="gap-10" style="padding-bottom:20px">
+          <button onclick="goTo('s-cancel-confirm')" style="padding:15px;background:var(--red);border:none;border-radius:16px;color:#fff;font-size:14px;font-weight:700;font-family:var(--font);cursor:pointer;width:100%;transition:opacity var(--dur-fast)">Cancel Subscription</button>
+          <button onclick="goTo('s-snooze')" style="padding:15px;background:var(--surface);border:1px solid var(--border);border-radius:16px;color:var(--text2);font-size:14px;font-weight:600;font-family:var(--font);cursor:pointer;width:100%)">Snooze 24 Hours</button>
+          <button onclick="goTo('s-dashboard')" style="padding:14px;background:transparent;border:none;color:var(--text3);font-size:13px;font-family:var(--font);cursor:pointer;width:100%">Keep Subscription</button>
+        </div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Cancel Confirm ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:1363px;top:1904px;width:393px">
+      <div class="phone-label">18. Cancel Confirm</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen" id="s-cancel-confirm" style="background:rgba(0,0,0,.5)">
+      <div style="flex:1" onclick="goTo('s-alert-detail')"></div>
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div style="text-align:center;margin-bottom:22px">
+          <div style="font-size:50px;margin-bottom:12px">🚫</div>
+          <div style="font-size:20px;font-weight:800;color:var(--text1);letter-spacing:-.02em">Cancel Netflix?</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:8px;line-height:1.6">This will request cancellation via our concierge service. You'll keep access until end of billing period.</div>
+        </div>
+        <div style="background:rgba(0,0,0,.04);border-radius:14px;padding:14px;margin-bottom:20px">
+          <div class="row-between" style="padding:6px 0;border-bottom:0.5px solid var(--border)"><span style="font-size:13px;color:var(--text2)">You'll save monthly</span><span style="font-size:13px;font-weight:700;color:var(--green)">EGP 89</span></div>
+          <div class="row-between" style="padding:6px 0"><span style="font-size:13px;color:var(--text2)">Per year</span><span style="font-size:13px;font-weight:700;color:var(--green)">EGP 1,068/yr</span></div>
+        </div>
+        <div class="gap-10">
+          <button onclick="goTo('s-cancel-success')" style="padding:16px;background:var(--red);border:none;border-radius:16px;color:#fff;font-size:15px;font-weight:700;font-family:var(--font);cursor:pointer;width:100%;box-shadow:0 4px 14px rgba(226,75,74,.3)">Yes, Cancel Now</button>
+          <button onclick="goTo('s-alert-detail')" style="padding:16px;background:rgba(0,0,0,.05);border:none;border-radius:16px;color:var(--text2);font-size:15px;font-weight:600;font-family:var(--font);cursor:pointer;width:100%">Keep It</button>
+        </div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Snooze ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:1804px;top:1904px;width:393px">
+      <div class="phone-label">19. Snooze</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen" id="s-snooze" style="background:rgba(0,0,0,.5)">
+      <div style="flex:1" onclick="goTo('s-alert-detail')"></div>
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div style="text-align:center;margin-bottom:22px">
+          <div style="font-size:50px;margin-bottom:12px">😴</div>
+          <div style="font-size:20px;font-weight:800;color:var(--text1);letter-spacing:-.02em">Snooze Alert?</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:8px;line-height:1.6">We'll remind you again in 24 hours about the Netflix renewal.</div>
+        </div>
+        <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px;margin-bottom:20px;text-align:center">
+          <div style="font-size:12px;color:#92400e"><i class="fa-solid fa-triangle-exclamation" style="margin-right:6px"></i>The charge is in 48h. You have time to decide.</div>
+        </div>
+        <div class="gap-10">
+          <button onclick="goTo('s-dashboard')" class="btn-main">Snooze 24h</button>
+          <button onclick="goTo('s-alert-detail')" style="padding:16px;background:rgba(0,0,0,.05);border:none;border-radius:16px;color:var(--text2);font-size:15px;font-weight:600;font-family:var(--font);cursor:pointer;width:100%">Back to Alert</button>
+        </div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Cancel Success ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:2245px;top:1904px;width:393px">
+      <div class="phone-label">20. Cancel Success</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen light-status" id="s-cancel-success" style="background:#F0FFF8">
+      <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center">
+        <div style="width:100px;height:100px;background:linear-gradient(135deg,var(--green),var(--teal));border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:24px;box-shadow:0 0 40px rgba(29,158,117,.35)">
+          <i class="fa-solid fa-check" style="font-size:42px;color:#fff"></i>
+        </div>
+        <div style="font-size:26px;font-weight:800;color:#14532d;letter-spacing:-.025em">Cancellation<br>Requested!</div>
+        <div style="font-size:14px;color:#166534;margin-top:12px;line-height:1.65">Netflix will be cancelled by end of billing period.<br>You'll save <strong>EGP 1,068/year</strong>.</div>
+        <div style="margin-top:24px;padding:16px 20px;background:#dcfce7;border-radius:16px;border:1px solid #86efac;width:100%">
+          <div style="font-size:11px;font-weight:800;color:#166534;letter-spacing:.08em;text-transform:uppercase">Achievement Unlocked 🏆</div>
+          <div style="font-size:14px;font-weight:600;color:#14532d;margin-top:4px">Silent Drain Eliminated!</div>
+        </div>
+        <button onclick="goTo('s-dashboard')" class="btn-main" style="margin-top:24px;width:100%">Back to Dashboard</button>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Notifications ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:2686px;top:1904px;width:393px">
+      <div class="phone-label">21. Notifications</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen light-status" id="s-notifications" style="background:#F7F7F5">
+      <div style="background:var(--surface);flex-shrink:0;padding-top:8px;border-bottom:0.5px solid var(--border)">
+        <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 20px 14px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <button class="back-btn" onclick="goTo('s-dashboard')"><i class="fa-solid fa-chevron-left" style="font-size:13px"></i></button>
+            <span class="back-title">Notifications</span>
+          </div>
+          <span style="font-size:12px;color:var(--brand);font-weight:600;cursor:pointer">Mark all read</span>
+        </div>
+      </div>
+      <div class="screen-body" style="padding:16px;gap:8px;display:flex;flex-direction:column">
+        <div class="tx-date-group">TODAY</div>
+        <div style="background:var(--surface);border-radius:14px;padding:14px;display:flex;gap:12px;border-left:3px solid #f59e0b;box-shadow:var(--shadow-card);cursor:pointer" onclick="goTo('s-alert-detail')">
+          <i class="fa-solid fa-triangle-exclamation" style="font-size:22px;color:#f59e0b;margin-top:1px"></i>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:700;color:var(--text1)">Netflix charge in 48 hours</div>
+            <div style="font-size:12px;color:var(--text2);margin-top:3px">EGP 89 — Predictive Alert</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:4px">2:14 PM</div>
+          </div>
+          <div style="width:8px;height:8px;background:var(--brand);border-radius:50%;margin-top:4px;flex-shrink:0"></div>
+        </div>
+        <div style="background:var(--surface);border-radius:14px;padding:14px;display:flex;gap:12px;border-left:3px solid var(--green);box-shadow:var(--shadow-card);cursor:pointer">
+          <i class="fa-solid fa-money-bill-wave" style="font-size:22px;color:var(--green);margin-top:1px"></i>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:700;color:var(--text1)">Income received via InstaPay</div>
+            <div style="font-size:12px;color:var(--text2);margin-top:3px">EGP 5,000 credited</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:4px">10:02 AM</div>
+          </div>
+          <div style="width:8px;height:8px;background:var(--brand);border-radius:50%;margin-top:4px;flex-shrink:0"></div>
+        </div>
+        <div class="tx-date-group">YESTERDAY</div>
+        <div style="background:var(--surface);border-radius:14px;padding:14px;display:flex;gap:12px;box-shadow:var(--shadow-card);cursor:pointer;opacity:.7">
+          <span style="font-size:22px;margin-top:1px">📺</span>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:600;color:var(--text1)">Unused subscription detected</div>
+            <div style="font-size:12px;color:var(--text2);margin-top:3px">Shahid — not used in 30 days</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:4px">Yesterday, 6:45 PM</div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border-radius:14px;padding:14px;display:flex;gap:12px;box-shadow:var(--shadow-card);cursor:pointer;opacity:.7">
+          <i class="fa-solid fa-bullseye" style="font-size:22px;color:var(--orange);margin-top:1px"></i>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:600;color:var(--text1)">Goal milestone reached!</div>
+            <div style="font-size:12px;color:var(--text2);margin-top:3px">Eidiya fund — 50% complete 🎯</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:4px">Yesterday, 3:20 PM</div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border-radius:14px;padding:14px;display:flex;gap:12px;box-shadow:var(--shadow-card);cursor:pointer;opacity:.7">
+          <i class="fa-solid fa-trophy" style="font-size:22px;color:#f59e0b;margin-top:1px"></i>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:600;color:var(--text1)">Achievement unlocked!</div>
+            <div style="font-size:12px;color:var(--text2);margin-top:3px">7-day saving streak 🔥</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:4px">Yesterday, 9:00 AM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Tx Detail ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:40px;top:2836px;width:393px">
+      <div class="phone-label">22. Tx Detail</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen light-status" id="s-tx-detail" style="background:#F7F7F5">
+      <div style="background:var(--surface);flex-shrink:0;padding-top:8px;border-bottom:0.5px solid var(--border)">
+        <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:6px 20px 14px">
+          <button class="back-btn" onclick="goTo('s-transactions',true)"><i class="fa-solid fa-chevron-left" style="font-size:13px"></i></button>
+          <span class="back-title">Transaction Detail</span>
+        </div>
+      </div>
+      <div class="screen-body" style="padding:20px 16px;gap:14px;display:flex;flex-direction:column">
+        <div style="background:linear-gradient(135deg,#0B0F1A,#1a2035);border-radius:20px;padding:28px;text-align:center;position:relative;overflow:hidden">
+          <div style="position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(226,75,74,.25),transparent 70%);top:-60px;left:50%;transform:translateX(-50%)"></div>
+          <div style="position:relative">
+            <div id="tx-detail-icon" style="width:64px;height:64px;background:rgba(255,255,255,.08);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 16px">🛒</div>
+            <div id="tx-detail-name" style="font-size:20px;font-weight:800;color:#fff;letter-spacing:-.02em">Carrefour</div>
+            <div id="tx-detail-amount" style="font-size:36px;font-weight:800;color:#f87171;letter-spacing:-.03em;margin-top:6px">-EGP 340</div>
+            <div id="tx-detail-date" style="font-size:13px;color:rgba(255,255,255,.4);margin-top:6px">Today · 2:30 PM</div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-card)">
+          <div style="padding:14px 16px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between">
+            <span style="font-size:13px;color:var(--text3)">Category</span>
+            <span class="tag-pill tag-blue" id="tx-detail-cat">Food & Grocery</span>
+          </div>
+          <div style="padding:14px 16px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between">
+            <span style="font-size:13px;color:var(--text3)">Payment Method</span>
+            <span style="font-size:13px;font-weight:600;color:var(--text1)">InstaPay</span>
+          </div>
+          <div style="padding:14px 16px;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between">
+            <span style="font-size:13px;color:var(--text3)">Status</span>
+            <span class="tag-pill tag-green">Completed ✓</span>
+          </div>
+          <div style="padding:14px 16px;display:flex;justify-content:space-between">
+            <span style="font-size:13px;color:var(--text3)">Reference</span>
+            <span style="font-size:12px;font-weight:600;color:var(--text2);font-family:var(--mono)">#TXN-2025-4829</span>
+          </div>
+        </div>
+        <div style="background:var(--brand-50);border:1px solid var(--brand-100);border-radius:16px;padding:14px;display:flex;gap:12px">
+          <div style="width:34px;height:34px;background:var(--brand);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="fa-solid fa-robot" style="color:#fff;font-size:13px"></i></div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--brand-dark);margin-bottom:4px">AI INSIGHT</div>
+            <div style="font-size:13px;color:var(--text1);line-height:1.5" id="tx-detail-ai-insight">This is your 3rd Carrefour visit this month. You've spent <strong>EGP 920</strong> on groceries so far — 72% of your monthly budget.</div>
+          </div>
+        </div>
+        <button onclick="goTo('s-ai')" style="padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;font-family:var(--font);font-size:14px;font-weight:600;color:var(--brand);cursor:pointer;box-shadow:var(--shadow-card)">Ask AI about this transaction →</button>
+        <div style="height:8px"></div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Transactions ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:481px;top:2836px;width:393px">
+      <div class="phone-label">23. Transactions</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen light-status" id="s-transactions" style="background:#F7F7F5">
+      <div class="tx-header">
+        <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+        <div class="row-between" style="margin-bottom:12px">
+          <span style="font-size:20px;font-weight:800;color:var(--text1);letter-spacing:-.025em">Transactions</span>
+          <div style="width:34px;height:34px;background:rgba(0,0,0,.06);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+            <i class="fa-solid fa-sliders" style="font-size:13px;color:var(--text1)"></i>
+          </div>
+        </div>
+        <div class="tx-search">
+          <i class="fa-solid fa-magnifying-glass" style="font-size:14px;color:var(--text3)"></i>
+          <input placeholder="Search transactions…">
+        </div>
+        <div class="tx-filter-row">
+          <div class="filter-chip active">All</div>
+          <div class="filter-chip">Income</div>
+          <div class="filter-chip">Expenses</div>
+          <div class="filter-chip">Food</div>
+          <div class="filter-chip">Subs</div>
+          <div class="filter-chip">Utilities</div>
+        </div>
+      </div>
+      <div class="screen-body" style="padding:0 16px 16px">
+        <div class="tx-date-group">TODAY — APRIL 29</div>
+        <div class="tx-card" style="margin-bottom:12px">
+          <div class="tx-row" onclick="openTxDetail('🛒','Carrefour','-EGP 340','Today · 2:30 PM','Food & Grocery','This is your 3rd Carrefour visit this month. You\'ve spent <strong>EGP 920</strong> on groceries — 72% of your monthly budget.')"><div class="tx-icon" style="background:#fee2e2"><span style="font-size:18px">🛒</span></div><div style="flex:1"><div class="tx-name">Carrefour</div><div class="tx-meta">2:30 PM · Food & Grocery</div></div><div class="tx-amount" style="color:var(--red)">-340</div><i class="fa-solid fa-chevron-right" style="font-size:10px;color:var(--text3);margin-left:6px"></i></div>
+          <div class="tx-row" onclick="openTxDetail('🚕','Uber','-EGP 55','Today · 10:15 AM','Transport','You\'ve spent <strong>EGP 320</strong> on transport this month. Consider using public transit a few days a week to stay within budget.')"><div class="tx-icon" style="background:#fef9c3"><span style="font-size:18px">🚕</span></div><div style="flex:1"><div class="tx-name">Uber</div><div class="tx-meta">10:15 AM · Transport</div></div><div class="tx-amount" style="color:var(--red)">-55</div><i class="fa-solid fa-chevron-right" style="font-size:10px;color:var(--text3);margin-left:6px"></i></div>
+        </div>
+        <div class="tx-date-group">YESTERDAY — APRIL 28</div>
+        <div class="tx-card" style="margin-bottom:12px">
+          <div class="tx-row" onclick="openTxDetail('💳','InstaPay Transfer','+EGP 5,000','Yesterday · Salary','Income','Salary received on time! You\'re now at <strong>EGP 24,350</strong> total balance. Consider allocating 20% toward your saving goals.')"><div class="tx-icon" style="background:#dcfce7"><span style="font-size:18px">💳</span></div><div style="flex:1"><div class="tx-name">InstaPay Transfer</div><div class="tx-meta">Income · Salary</div></div><div class="tx-amount" style="color:var(--green)">+5,000</div><i class="fa-solid fa-chevron-right" style="font-size:10px;color:var(--text3);margin-left:6px"></i></div>
+          <div class="tx-row" onclick="openTxDetail('☕','Costa Coffee','-EGP 78','Yesterday · 9:45 AM','Food & Dining','Coffee shops are adding up — this is your 8th visit this month totalling <strong>EGP 624</strong>. That\'s over your EGP 500 dining budget!')"><div class="tx-icon" style="background:var(--brand-50)"><span style="font-size:18px">☕</span></div><div style="flex:1"><div class="tx-name">Costa Coffee</div><div class="tx-meta">9:45 AM · Food</div></div><div class="tx-amount" style="color:var(--red)">-78</div><i class="fa-solid fa-chevron-right" style="font-size:10px;color:var(--text3);margin-left:6px"></i></div>
+        </div>
+        <div class="tx-date-group">APRIL 27</div>
+        <div class="tx-card">
+          <div class="tx-row" onclick="openTxDetail('📺','Netflix','-EGP 89','Apr 27 · Subscription','Subscriptions','Netflix renewal. You\'ve used it only <strong>3 times</strong> this month. Cancelling would save you <strong>EGP 1,068/year</strong>.')"><div class="tx-icon" style="background:var(--brand-50)"><span style="font-size:18px">📺</span></div><div style="flex:1"><div class="tx-name">Netflix</div><div class="tx-meta">Subscription</div></div><div class="tx-amount" style="color:var(--red)">-89</div><i class="fa-solid fa-chevron-right" style="font-size:10px;color:var(--text3);margin-left:6px"></i></div>
+          <div class="tx-row" onclick="openTxDetail('⚡','Electricity Bill','-EGP 420','Apr 27 · Utilities','Utilities','Electricity bill paid on time ✓. This is <strong>12% lower</strong> than last month — great job reducing usage!')"><div class="tx-icon" style="background:#fef9c3"><span style="font-size:18px">⚡</span></div><div style="flex:1"><div class="tx-name">Electricity Bill</div><div class="tx-meta">Utilities</div></div><div class="tx-amount" style="color:var(--red)">-420</div><i class="fa-solid fa-chevron-right" style="font-size:10px;color:var(--text3);margin-left:6px"></i></div>
+          <div class="tx-row" onclick="openTxDetail('🎵','Spotify','-EGP 49','Apr 27 · Subscription','Subscriptions','Spotify subscription renewed. You listen daily — this is good value at <strong>EGP 1.63/day</strong>. Worth keeping!')"><div class="tx-icon" style="background:#e0e7ff"><span style="font-size:18px">🎵</span></div><div style="flex:1"><div class="tx-name">Spotify</div><div class="tx-meta">Subscription</div></div><div class="tx-amount" style="color:var(--red)">-49</div><i class="fa-solid fa-chevron-right" style="font-size:10px;color:var(--text3);margin-left:6px"></i></div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="goTo('s-dashboard')"><div class="nav-icon"><i class="fa-solid fa-house" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Home</span></div>
+        <div class="nav-item active" onclick="goTo('s-transactions')"><div class="nav-icon"><i class="fa-solid fa-credit-card" style="color:var(--brand)"></i></div><span class="nav-label" style="color:var(--brand)">Trans.</span></div>
+        <div class="nav-item" onclick="goTo('s-ai')"><div class="nav-icon"><i class="fa-solid fa-robot" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">AI</span></div>
+        <div class="nav-item" onclick="goTo('s-wealth')"><div class="nav-icon"><i class="fa-solid fa-chart-pie" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Wealth</span></div>
+        <div class="nav-item" onclick="goTo('s-profile')"><div class="nav-icon"><i class="fa-solid fa-circle-user" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Profile</span></div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ AI Chat ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:922px;top:2836px;width:393px">
+      <div class="phone-label">24. AI Chat</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen" id="s-ai" style="background:#F7F7F5">
+      <div class="ai-header">
+        <div class="ai-header-glow"></div>
+        <div class="status-bar" style="height:50px;padding-bottom:0"><span class="status-time" style="color:rgba(255,255,255,.8)">9:41</span><div class="status-icons" style="color:rgba(255,255,255,.7)"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+        <div class="ai-title-row" style="margin-top:8px">
+          <div class="ai-orb"><i class="fa-solid fa-robot" style="color:#fff;font-size:16px"></i></div>
+          <div>
+            <div style="font-size:16px;font-weight:800;color:#fff;letter-spacing:-.015em">Guardian AI</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:1px">Your personal financial advisor</div>
+          </div>
+          <div style="margin-left:auto;padding:5px 10px;background:rgba(52,211,153,.2);border:1px solid rgba(52,211,153,.35);border-radius:20px">
+            <span style="font-size:10px;font-weight:700;color:#34d399;font-family:var(--mono)">● claude-sonnet-4-6</span>
+          </div>
+        </div>
+      </div>
+      <div class="screen-body">
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-row">
+            <div class="chat-avatar ai-av"><i class="fa-solid fa-robot" style="font-size:12px"></i></div>
+            <div class="bubble ai">👋 Hello Ahmed! I'm your financial guardian. I've analyzed your spending patterns for April. What would you like to know?</div>
+          </div>
+          <div class="chat-row user">
+            <div class="chat-avatar user-av">AH</div>
+            <div class="bubble user">Can I afford to go to a restaurant this weekend?</div>
+          </div>
+          <div class="chat-row">
+            <div class="chat-avatar ai-av"><i class="fa-solid fa-robot" style="font-size:12px"></i></div>
+            <div class="bubble ai">
+              <strong>Yes, comfortably! 🎉</strong><br><br>
+              Your Food & Dining budget still has <strong style="color:var(--green)">EGP 1,800</strong> remaining this month. A typical restaurant outing is EGP 200–500, which fits easily.<br><br>
+              <span style="display:inline-block;padding:6px 12px;background:var(--green-light);border-radius:10px;font-size:12px;font-weight:600;color:var(--green-dark)">Budget Health: Safe ✓</span>
+            </div>
+          </div>
+          <div class="chat-row user">
+            <div class="chat-avatar user-av">AH</div>
+            <div class="bubble user">What if I cancel Netflix?</div>
+          </div>
+          <div class="chat-row">
+            <div class="chat-avatar ai-av"><i class="fa-solid fa-robot" style="font-size:12px"></i></div>
+            <div class="bubble ai">
+              Cancelling Netflix would save you <strong style="color:var(--green)">EGP 1,068/year</strong>. Given you've only streamed 3 times this month, it's a smart move. Want me to initiate the cancellation? 🚫📺
+            </div>
+          </div>
+        </div>
+        <div class="suggest-pills">
+          <div class="suggest-pill">Show my spending trends</div>
+          <div class="suggest-pill">How to save more?</div>
+          <div class="suggest-pill">Best goal to start?</div>
+          <div class="suggest-pill">What-If simulator</div>
+        </div>
+      </div>
+      <div class="ai-input-row">
+        <input id="ai-input" class="ai-input-box" placeholder="Ask your guardian anything…">
+        <button class="ai-send-btn"><i class="fa-solid fa-arrow-up" style="color:#fff;font-size:14px"></i></button>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="goTo('s-dashboard')"><div class="nav-icon"><i class="fa-solid fa-house" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Home</span></div>
+        <div class="nav-item" onclick="goTo('s-transactions')"><div class="nav-icon"><i class="fa-solid fa-credit-card" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Trans.</span></div>
+        <div class="nav-item active"><div class="nav-icon"><i class="fa-solid fa-robot" style="color:var(--brand)"></i></div><span class="nav-label" style="color:var(--brand)">AI</span></div>
+        <div class="nav-item" onclick="goTo('s-wealth')"><div class="nav-icon"><i class="fa-solid fa-chart-pie" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Wealth</span></div>
+        <div class="nav-item" onclick="goTo('s-profile')"><div class="nav-icon"><i class="fa-solid fa-circle-user" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Profile</span></div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Wealth/Goals ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:1363px;top:2836px;width:393px">
+      <div class="phone-label">25. Wealth/Goals</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen light-status" id="s-wealth">
+      <div class="wealth-header">
+        <div class="wealth-header-glow"></div>
+        <div class="status-bar" style="height:50px;padding-bottom:0"><span class="status-time" style="color:rgba(255,255,255,.7)">9:41</span><div class="status-icons" style="color:rgba(255,255,255,.6)"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+        <div style="margin-top:12px;position:relative">
+          <div style="font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.08em;font-weight:700;text-transform:uppercase">TOTAL SAVED</div>
+          <div style="font-size:36px;font-weight:800;color:#fff;letter-spacing:-.025em;margin-top:4px">EGP 16,240</div>
+          <div style="font-size:12px;color:#34d399;margin-top:4px"><i class="fa-solid fa-arrow-trend-up" style="font-size:11px"></i> 23% towards all goals</div>
+          <div style="margin-top:16px;height:8px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden">
+            <div style="height:100%;width:23%;background:linear-gradient(90deg,#34d399,#14b8a6);border-radius:10px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-body" style="padding:16px;gap:10px;display:flex;flex-direction:column">
+        <div class="row-between" style="margin-bottom:4px">
+          <span class="dash-section-title">Your Goals</span>
+          <button onclick="goTo('s-add-goal')" style="padding:6px 14px;background:var(--brand);border:none;border-radius:var(--r-pill);color:#fff;font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer"><i class="fa-solid fa-plus" style="font-size:10px;margin-right:5px"></i>Add Goal</button>
+        </div>
+        <div class="goal-card-item">
+          <div class="goal-icon-wrap" style="background:var(--teal-light)">🚲</div>
+          <div style="flex:1">
+            <div class="goal-name">New Bike</div>
+            <div class="goal-amount">EGP 549.50 <span style="font-size:12px;font-weight:400;color:var(--text3)">/ 2,000</span></div>
+            <div class="goal-date">Target: Nov, 2025</div>
+            <div class="goal-progress-track"><div class="goal-progress-fill" style="width:27%;background:linear-gradient(90deg,var(--teal),#34d399)"></div></div>
+          </div>
+          <span class="tag-pill tag-green" style="flex-shrink:0;margin-left:8px">27%</span>
+        </div>
+        <div class="goal-card-item">
+          <div class="goal-icon-wrap" style="background:var(--orange-light)">🏠</div>
+          <div style="flex:1">
+            <div class="goal-name">House Down Payment</div>
+            <div class="goal-amount">EGP 12,400 <span style="font-size:12px;font-weight:400;color:var(--text3)">/ 80,000</span></div>
+            <div class="goal-date">Target: June, 2027</div>
+            <div class="goal-progress-track"><div class="goal-progress-fill" style="width:15%;background:linear-gradient(90deg,var(--orange),#fbbf24)"></div></div>
+          </div>
+          <span class="tag-pill tag-orange" style="flex-shrink:0;margin-left:8px">15%</span>
+        </div>
+        <div class="goal-card-item">
+          <div class="goal-icon-wrap" style="background:#fce7f3">🕌</div>
+          <div style="flex:1">
+            <div class="goal-name">Umrah Fund</div>
+            <div class="goal-amount">EGP 3,290 <span style="font-size:12px;font-weight:400;color:var(--text3)">/ 15,000</span></div>
+            <div class="goal-date">Target: Ramadan 2026</div>
+            <div class="goal-progress-track"><div class="goal-progress-fill" style="width:22%;background:linear-gradient(90deg,#a855f7,#818cf8)"></div></div>
+          </div>
+          <span class="tag-pill" style="background:#f5f3ff;color:#7c3aed;flex-shrink:0;margin-left:8px">22%</span>
+        </div>
+        <!-- AI suggestion -->
+        <div class="card-surface" style="background:linear-gradient(135deg,var(--brand-50),#e0f2fe);border:1px solid var(--brand-100)">
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <div style="width:36px;height:36px;background:var(--brand);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <i class="fa-solid fa-robot" style="color:#fff;font-size:14px"></i>
+            </div>
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--brand-dark);margin-bottom:5px">AI Wealth Tip</div>
+              <div style="font-size:13px;color:var(--text1);line-height:1.55">You have <strong>EGP 1,800</strong> dormant. Moving it to a certificate of deposit could earn you <strong style="color:var(--green)">+EGP 270/year</strong>.</div>
+            </div>
+          </div>
+        </div>
+        <div style="height:10px"></div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="goTo('s-dashboard')"><div class="nav-icon"><i class="fa-solid fa-house" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Home</span></div>
+        <div class="nav-item" onclick="goTo('s-transactions')"><div class="nav-icon"><i class="fa-solid fa-credit-card" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Trans.</span></div>
+        <div class="nav-item" onclick="goTo('s-ai')"><div class="nav-icon"><i class="fa-solid fa-robot" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">AI</span></div>
+        <div class="nav-item active"><div class="nav-icon"><i class="fa-solid fa-chart-pie" style="color:var(--brand)"></i></div><span class="nav-label" style="color:var(--brand)">Wealth</span></div>
+        <div class="nav-item" onclick="goTo('s-profile')"><div class="nav-icon"><i class="fa-solid fa-circle-user" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Profile</span></div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Subscriptions ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:1804px;top:2836px;width:393px">
+      <div class="phone-label">26. Subscriptions</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen light-status" id="s-subs" style="background:#F7F7F5">
+      <div style="background:var(--surface);flex-shrink:0;padding-top:8px;border-bottom:0.5px solid var(--border)">
+        <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+        <div style="padding:6px 20px 14px">
+          <div class="row-between" style="margin-bottom:12px">
+            <span style="font-size:20px;font-weight:800;color:var(--text1);letter-spacing:-.025em">Subscriptions</span>
+            <span class="tag-pill tag-orange">8 active</span>
+          </div>
+          <div style="display:flex;gap:8px;padding:12px;background:var(--orange-light);border:1px solid var(--orange);border-radius:14px;align-items:center">
+            <i class="fa-solid fa-triangle-exclamation" style="color:var(--orange-dark);font-size:18px;flex-shrink:0"></i>
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--orange-dark)">2 unused subscriptions found</div>
+              <div style="font-size:11px;color:var(--orange-dark);opacity:.8;margin-top:1px">Potential savings: EGP 19,800/yr</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-body" style="padding:16px;gap:10px;display:flex;flex-direction:column">
+        <div class="tx-date-group" style="padding-top:4px">STREAMING</div>
+        <div class="sub-item" onclick="goTo('s-alert-detail')">
+          <div class="sub-logo">N</div>
+          <div style="flex:1">
+            <div class="sub-name">Netflix</div>
+            <div class="sub-freq">Monthly · EGP 89</div>
+            <span class="sub-badge unused" style="margin-top:5px;display:inline-block">⚠ Used 3×/mo</span>
+          </div>
+          <div style="text-align:right">
+            <div class="sub-amount">89</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:2px">EGP/mo</div>
+          </div>
+        </div>
+        <div class="sub-item">
+          <div class="sub-logo" style="background:#dcfce7;color:var(--green-dark)">S</div>
+          <div style="flex:1">
+            <div class="sub-name">Shahid</div>
+            <div class="sub-freq">Monthly · EGP 99</div>
+            <span class="sub-badge unused" style="margin-top:5px;display:inline-block">⚠ 0 uses this month</span>
+          </div>
+          <div style="text-align:right">
+            <div class="sub-amount">99</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:2px">EGP/mo</div>
+          </div>
+        </div>
+        <div class="tx-date-group">MUSIC</div>
+        <div class="sub-item">
+          <div class="sub-logo" style="background:#dcfce7;color:#16a34a">🎵</div>
+          <div style="flex:1">
+            <div class="sub-name">Spotify</div>
+            <div class="sub-freq">Monthly</div>
+            <span class="sub-badge active" style="margin-top:5px;display:inline-block">✓ Active</span>
+          </div>
+          <div style="text-align:right">
+            <div class="sub-amount">49</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:2px">EGP/mo</div>
+          </div>
+        </div>
+        <div class="tx-date-group">PRODUCTIVITY</div>
+        <div class="sub-item">
+          <div class="sub-logo" style="color:#0369a1">☁</div>
+          <div style="flex:1">
+            <div class="sub-name">iCloud 200GB</div>
+            <div class="sub-freq">Monthly</div>
+            <span class="sub-badge active" style="margin-top:5px;display:inline-block">✓ Active</span>
+          </div>
+          <div style="text-align:right">
+            <div class="sub-amount">35</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:2px">EGP/mo</div>
+          </div>
+        </div>
+        <div class="card-surface" style="background:var(--red-light);border:1px solid var(--red);box-shadow:none">
+          <div class="row-between">
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--red-dark)">Kill Silent Drains</div>
+              <div style="font-size:11px;color:var(--red-dark);opacity:.8;margin-top:2px">Cancel Netflix + Shahid = save EGP 2,256/yr</div>
+            </div>
+            <button onclick="goTo('s-alert-detail')" style="padding:8px 14px;background:var(--red);border:none;border-radius:10px;color:#fff;font-size:12px;font-weight:700;font-family:var(--font);cursor:pointer;white-space:nowrap">Cancel All</button>
+          </div>
+        </div>
+        <div style="height:10px"></div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="goTo('s-dashboard')"><div class="nav-icon"><i class="fa-solid fa-house" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Home</span></div>
+        <div class="nav-item" onclick="goTo('s-transactions')"><div class="nav-icon"><i class="fa-solid fa-credit-card" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Trans.</span></div>
+        <div class="nav-item" onclick="goTo('s-ai')"><div class="nav-icon"><i class="fa-solid fa-robot" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">AI</span></div>
+        <div class="nav-item" onclick="goTo('s-wealth')"><div class="nav-icon"><i class="fa-solid fa-chart-pie" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Wealth</span></div>
+        <div class="nav-item" onclick="goTo('s-profile')"><div class="nav-icon"><i class="fa-solid fa-circle-user" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Profile</span></div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Profile ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:2245px;top:2836px;width:393px">
+      <div class="phone-label">27. Profile</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen light-status" id="s-profile" style="background:#F7F7F5">
+      <div style="background:var(--surface);flex-shrink:0;padding-top:8px;border-bottom:0.5px solid var(--border)">
+        <div class="status-bar"><span class="status-time live-clock">9:41</span><div class="status-icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 20px 14px">
+          <span style="font-size:20px;font-weight:800;color:var(--text1);letter-spacing:-.025em">Profile</span>
+          <span onclick="goTo('s-settings')" style="font-size:13px;color:var(--brand);font-weight:600;cursor:pointer"><i class="fa-solid fa-gear" style="margin-right:4px"></i>Settings</span>
+        </div>
+      </div>
+      <div class="screen-body" style="padding:20px 16px;gap:16px;display:flex;flex-direction:column">
+        <!-- Avatar -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 0 16px">
+          <div style="width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--teal));display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:#fff;position:relative;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--brand-100)">AH
+            <div style="position:absolute;bottom:2px;right:2px;width:22px;height:22px;background:var(--green);border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-check" style="font-size:9px;color:#fff"></i></div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:20px;font-weight:800;color:var(--text1);letter-spacing:-.02em">Ahmed Hassan</div>
+            <div style="font-size:13px;color:var(--text3);margin-top:2px">+20 100 234 5678</div>
+            <div style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;background:var(--green-light);border-radius:var(--r-pill)">
+              <div style="width:7px;height:7px;border-radius:50%;background:var(--green)"></div>
+              <span style="font-size:11px;font-weight:700;color:var(--green-dark)">Guardian Active</span>
+            </div>
+          </div>
+        </div>
+        <!-- Stats row -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+          <div style="background:var(--surface);border-radius:14px;padding:14px;text-align:center;box-shadow:var(--shadow-card)">
+            <div style="font-size:18px;font-weight:800;color:var(--brand);letter-spacing:-.02em">247</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:2px;font-weight:600">Transactions</div>
+          </div>
+          <div style="background:var(--surface);border-radius:14px;padding:14px;text-align:center;box-shadow:var(--shadow-card)">
+            <div style="font-size:18px;font-weight:800;color:var(--green);letter-spacing:-.02em">EGP 2,256</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:2px;font-weight:600">Saved This Month</div>
+          </div>
+          <div style="background:var(--surface);border-radius:14px;padding:14px;text-align:center;box-shadow:var(--shadow-card)">
+            <div style="font-size:18px;font-weight:800;color:var(--orange);letter-spacing:-.02em">78</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:2px;font-weight:600">Health Score</div>
+          </div>
+        </div>
+        <!-- Menu Items -->
+        <div style="background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-card)">
+          <div onclick="goTo('s-settings')" style="display:flex;align-items:center;gap:14px;padding:15px 16px;border-bottom:0.5px solid var(--border);cursor:pointer">
+            <div style="width:36px;height:36px;background:var(--brand-50);border-radius:10px;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-user" style="color:var(--brand);font-size:14px"></i></div>
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--text1)">Personal Info</div></div>
+            <i class="fa-solid fa-chevron-right" style="font-size:11px;color:var(--text3)"></i>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding:15px 16px;border-bottom:0.5px solid var(--border);cursor:pointer">
+            <div style="width:36px;height:36px;background:var(--green-light);border-radius:10px;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-shield-halved" style="color:var(--green);font-size:14px"></i></div>
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--text1)">Privacy & Security</div></div>
+            <i class="fa-solid fa-chevron-right" style="font-size:11px;color:var(--text3)"></i>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding:15px 16px;border-bottom:0.5px solid var(--border);cursor:pointer">
+            <div style="width:36px;height:36px;background:var(--orange-light);border-radius:10px;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-link" style="color:var(--orange);font-size:14px"></i></div>
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--text1)">Linked Accounts</div><div style="font-size:11px;color:var(--text3);margin-top:1px">InstaPay, Vodafone Cash</div></div>
+            <i class="fa-solid fa-chevron-right" style="font-size:11px;color:var(--text3)"></i>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding:15px 16px;cursor:pointer">
+            <div style="width:36px;height:36px;background:var(--red-light);border-radius:10px;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-right-from-bracket" style="color:var(--red);font-size:14px"></i></div>
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--red)">Sign Out</div></div>
+          </div>
+        </div>
+        <div style="text-align:center;font-size:11px;color:var(--text3);padding-bottom:8px">Budgetly AI v2.0 · Build 2025</div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="goTo('s-dashboard')"><div class="nav-icon"><i class="fa-solid fa-house" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Home</span></div>
+        <div class="nav-item" onclick="goTo('s-transactions')"><div class="nav-icon"><i class="fa-solid fa-credit-card" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Trans.</span></div>
+        <div class="nav-item" onclick="goTo('s-ai')"><div class="nav-icon"><i class="fa-solid fa-robot" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">AI</span></div>
+        <div class="nav-item" onclick="goTo('s-wealth')"><div class="nav-icon"><i class="fa-solid fa-chart-pie" style="color:var(--text3)"></i></div><span class="nav-label" style="color:var(--text3)">Wealth</span></div>
+        <div class="nav-item active"><div class="nav-icon"><i class="fa-solid fa-circle-user" style="color:var(--brand)"></i></div><span class="nav-label" style="color:var(--brand)">Profile</span></div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Settings ═══ -->
+    <div class="phone-wrapper" style="position:absolute;left:2686px;top:2836px;width:393px">
+      <div class="phone-label">28. Settings</div>
+      <div class="iphone-frame" style="pointer-events:none">
+        <div class="dynamic-island"><div class="di-camera"></div><div class="di-speaker"></div></div>
+        <div class="screen-wrap">
+          <div class="screen light-status" id="s-settings" style="background:#F7F7F5">
+      <div style="background:var(--surface);flex-shrink:0;padding-top:8px;border-bottom:0.5px solid var(--border)">
+        <div class="status-bar"><span class="status-time live-clock">9:41</span><div class="status-icons"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:6px 20px 14px">
+          <button class="back-btn" onclick="goTo('s-profile')"><i class="fa-solid fa-chevron-left" style="font-size:13px"></i></button>
+          <span class="back-title">Settings</span>
+        </div>
+      </div>
+      <div class="screen-body" style="padding:16px;gap:14px;display:flex;flex-direction:column">
+        <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;padding:4px 0">Notifications</div>
+        <div style="background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-card)">
+          <div style="display:flex;align-items:center;gap:14px;padding:15px 16px;border-bottom:0.5px solid var(--border)">
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--text1)">Predictive Alerts</div><div style="font-size:11px;color:var(--text3);margin-top:1px">48h before bills</div></div>
+            <div style="width:46px;height:26px;background:var(--brand);border-radius:13px;position:relative;cursor:pointer"><div style="width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;right:3px;top:3px;box-shadow:0 1px 4px rgba(0,0,0,.2)"></div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding:15px 16px;border-bottom:0.5px solid var(--border)">
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--text1)">Budget Warnings</div><div style="font-size:11px;color:var(--text3);margin-top:1px">When 80% spent</div></div>
+            <div style="width:46px;height:26px;background:var(--brand);border-radius:13px;position:relative;cursor:pointer"><div style="width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;right:3px;top:3px;box-shadow:0 1px 4px rgba(0,0,0,.2)"></div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding:15px 16px">
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--text1)">Weekly Report</div><div style="font-size:11px;color:var(--text3);margin-top:1px">Every Sunday</div></div>
+            <div style="width:46px;height:26px;background:rgba(0,0,0,.12);border-radius:13px;position:relative;cursor:pointer"><div style="width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;left:3px;top:3px;box-shadow:0 1px 4px rgba(0,0,0,.2)"></div></div>
+          </div>
+        </div>
+        <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;padding:4px 0">Preferences</div>
+        <div style="background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-card)">
+          <div style="display:flex;align-items:center;gap:14px;padding:15px 16px;border-bottom:0.5px solid var(--border);cursor:pointer">
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--text1)">Language</div></div>
+            <span style="font-size:13px;color:var(--text3);margin-right:6px">English</span>
+            <i class="fa-solid fa-chevron-right" style="font-size:11px;color:var(--text3)"></i>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding:15px 16px;border-bottom:0.5px solid var(--border);cursor:pointer">
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--text1)">Currency</div></div>
+            <span style="font-size:13px;color:var(--text3);margin-right:6px">EGP</span>
+            <i class="fa-solid fa-chevron-right" style="font-size:11px;color:var(--text3)"></i>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding:15px 16px">
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--text1)">Face ID Login</div></div>
+            <div style="width:46px;height:26px;background:var(--brand);border-radius:13px;position:relative;cursor:pointer"><div style="width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;right:3px;top:3px;box-shadow:0 1px 4px rgba(0,0,0,.2)"></div></div>
+          </div>
+        </div>
+        <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;padding:4px 0">About</div>
+        <div style="background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-card)">
+          <div style="display:flex;align-items:center;gap:14px;padding:15px 16px;border-bottom:0.5px solid var(--border);cursor:pointer">
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--text1)">Privacy Policy</div></div>
+            <i class="fa-solid fa-chevron-right" style="font-size:11px;color:var(--text3)"></i>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;padding:15px 16px;cursor:pointer">
+            <div style="flex:1"><div style="font-size:14px;font-weight:600;color:var(--text1)">Terms of Service</div></div>
+            <i class="fa-solid fa-chevron-right" style="font-size:11px;color:var(--text3)"></i>
+          </div>
+        </div>
+        <div style="height:8px"></div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+<script>
+// Stars on splash
+const starsEl=document.getElementById('splash-stars');
+if(starsEl){
+  for(let i=0;i<30;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    s.style.cssText=`width:2px;height:2px;top:${Math.random()*100}%;left:${Math.random()*100}%;opacity:0.6`;
+    starsEl.appendChild(s);
+  }
+}
+// Update all clocks
+document.querySelectorAll('.status-time').forEach(el=>el.textContent='9:41');
+</script>
+</body>
+</html>
